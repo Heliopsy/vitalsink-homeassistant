@@ -22,13 +22,13 @@ async def advance(hass, freezer, seconds):
 
 
 async def walk(hass, freezer, seconds, start=0, step=10):
-    # spec: values/Single measurements: Restart
     for done in range(step, seconds + 1, step):
         await advance(hass, freezer, step)
         show_pad(hass, "active", start + done)
         await hass.async_block_till_done()
 
 
+# spec: values/Single measurements: Restart
 async def test_weight(hass, make_entry, server, settle, freezer):
     hass.states.async_set("sensor.weight", "70", KG)
     entry = await make_entry(values({"sensor.weight": {"metric": "weight"}}))
@@ -47,7 +47,6 @@ async def test_weight(hass, make_entry, server, settle, freezer):
     assert server.messages[0]["source"] == "Scale"
     jsonschema.validate(server.messages[0], SCHEMA)
 
-    # spec: values/Counters are never counted twice: Reset
     hass.states.async_set("sensor.weight", "unavailable")
     await hass.config_entries.async_reload(entry.entry_id)
     await advance(hass, freezer, 60)
@@ -57,8 +56,8 @@ async def test_weight(hass, make_entry, server, settle, freezer):
     assert len(server.readings) == 1
 
 
+# spec: values/Counters are never counted twice: Reset
 async def test_counter(hass, make_entry, server, settle, freezer):
-    # spec: workouts/One workout per use: Pause
     freezer.move_to("2026-06-01T18:00:00Z")
     steps = {"unit_of_measurement": "steps"}
     hass.states.async_set("sensor.steps", "1000", steps)
@@ -80,8 +79,8 @@ async def test_counter(hass, make_entry, server, settle, freezer):
     assert server.readings[-1]["id"] == reading["id"]
 
 
+# spec: workouts/One workout per use: Pause
 async def test_workout(hass, make_entry, server, settle, freezer):
-    # spec: workouts/One workout per use: Accidental start
     show_pad(hass, "stopped", 0)
     await make_entry(workout())
     show_pad(hass, "active")
@@ -105,8 +104,8 @@ async def test_workout(hass, make_entry, server, settle, freezer):
     assert hass.states.get("event.pad_workout").attributes["event_type"] == "finished"
 
 
+# spec: workouts/One workout per use: Accidental start
 async def test_accidental_start(hass, make_entry, server, settle, freezer):
-    # spec: workouts/One workout per use: Restart of Home Assistant
     show_pad(hass, "stopped", 0)
     await make_entry(workout())
     show_pad(hass, "active")
@@ -117,6 +116,7 @@ async def test_accidental_start(hass, make_entry, server, settle, freezer):
     assert server.messages == []
 
 
+# spec: workouts/One workout per use: Restart of Home Assistant
 async def test_restart_during_a_workout(hass, make_entry, server, settle, freezer):
     show_pad(hass, "stopped", 0)
     entry = await make_entry(workout())
@@ -148,10 +148,10 @@ async def one_workout(hass, freezer):
 
 
 async def press(hass, entity):
-    # spec: workouts/Ask who it was: Mine
     await hass.services.async_call("button", "press", {"entity_id": entity}, blocking=True)
 
 
+# spec: workouts/Ask who it was: Mine
 async def test_this_was_me(hass, make_entry, server, settle, freezer):
     show_pad(hass, "stopped", 0)
     await make_entry(workout(shared=True, name="Pad Anna", key="a"))

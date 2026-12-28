@@ -17,12 +17,12 @@ INPUT = {"name": "Anna", "url": f"{ADDRESS}/devices/connect/script", "code": " a
 
 
 async def start(hass):
-    # spec: connection/Pair with a code: Right code
     return await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
 
 
+# spec: connection/Pair with a code: Right code
 async def test_pair(hass, aioclient_mock):
     aioclient_mock.post(PAIR, json={"token": "secret-token", "max_bytes": 4_194_304})
     flow = await start(hass)
@@ -56,7 +56,6 @@ async def test_pair(hass, aioclient_mock):
     ],
 )  # fmt: skip
 async def test_pairing_goes_wrong_and_then_right(hass, aioclient_mock, answer, errors):
-    # spec: connection/Encrypted connection only: Plain http in the network
     aioclient_mock.post(PAIR, **answer)
     flow = await start(hass)
     result = await hass.config_entries.flow.async_configure(flow["flow_id"], INPUT)
@@ -68,6 +67,7 @@ async def test_pairing_goes_wrong_and_then_right(hass, aioclient_mock, answer, e
     assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
+# spec: connection/Encrypted connection only: Plain http in the network
 @pytest.mark.parametrize(
     ("url", "error"),
     [
@@ -137,8 +137,6 @@ def suggested(result, field):
 
 @pytest.fixture
 def home(hass):
-    # spec: values/Suggest what fits: Scale and room thermometer
-    # spec: values/Suggest what fits: Not in the list
     for entity, value, unit, more in [
         ("sensor.scale_weight", "71.4", "kg", {"device_class": "weight"}),
         ("sensor.watch_pulse", "62", "bpm", {}),
@@ -154,6 +152,25 @@ def home(hass):
         hass.states.async_set(entity, value, attributes)
 
 
+# spec: connection/Pair with a code: What comes next
+@pytest.mark.parametrize(
+    ("fixtures", "step"),
+    [(["home"], "user"), (["home", "pad_device"], "user"), ([], "device")],
+)
+async def test_what_comes_next(hass, aioclient_mock, request, fixtures, step):
+    for name in fixtures:
+        request.getfixturevalue(name)
+    aioclient_mock.post(PAIR, json={"token": "t", "max_bytes": 1000})
+    result = await hass.config_entries.flow.async_configure((await start(hass))["flow_id"], INPUT)
+    kind, flow_id = result["next_flow"]
+    assert kind == "config_subentries_flow"
+    flow = hass.config_entries.subentries.async_get(flow_id)
+    assert flow["step_id"] == step
+    assert flow["handler"][1] == ("values" if fixtures == ["home"] else "workout")
+
+
+# spec: values/Suggest what fits: Scale and room thermometer
+# spec: values/Suggest what fits: Not in the list
 async def test_values(hass, make_entry, home):
     entry = await make_entry()
     result = await add(hass, entry, "values")

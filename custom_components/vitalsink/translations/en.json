@@ -47,6 +47,9 @@
       "format_off": "The way for scripts is turned off there, or this is not vitalsink. The person who runs vitalsink can turn it on with VITALSINK_ADAPTERS=generic.",
       "unexpected_answer": "vitalsink has a problem right now. Try again later."
     },
+    "create_entry": {
+      "default": "Connected. Next, choose what to send. You find that later under **Settings**, **Devices & services**, **vitalsink**."
+    },
     "abort": {
       "reauth_successful": "Connected again.",
       "reconfigure_successful": "Saved."

@@ -9,16 +9,18 @@ from typing import Any
 import probatio
 from homeassistant.config_entries import (
     SOURCE_RECONFIGURE,
+    SOURCE_USER,
     ConfigEntryState,
     ConfigFlow,
     ConfigFlowResult,
     ConfigSubentryFlow,
+    FlowType,
     OptionsFlow,
     SubentryFlowResult,
 )
 from homeassistant.const import CONF_CODE, CONF_NAME, CONF_TOKEN, CONF_URL
 from homeassistant.core import callback
-from homeassistant.data_entry_flow import section
+from homeassistant.data_entry_flow import FlowResultType, section
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -161,6 +163,18 @@ class VitalsinkFlow(ConfigFlow, domain=DOMAIN):
             data_schema=self.add_suggested_values_to_schema(schema, user_input),
             errors=errors,
         )
+
+    async def async_on_create_entry(self, result: ConfigFlowResult) -> ConfigFlowResult:
+        """Go on with what to send, because Home Assistant shows no button for it here."""
+        known = machines(self.hass, await async_presets(self.hass))
+        for kind in (SUBENTRY_WORKOUT,) if known else (SUBENTRY_VALUES, SUBENTRY_WORKOUT):
+            following = await self.hass.config_entries.subentries.async_init(
+                (result["result"].entry_id, kind), context={"source": SOURCE_USER}
+            )
+            if following["type"] is FlowResultType.FORM:
+                result["next_flow"] = (FlowType.CONFIG_SUBENTRIES_FLOW, following["flow_id"])
+                break
+        return result
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         """Start when the server refused the token."""

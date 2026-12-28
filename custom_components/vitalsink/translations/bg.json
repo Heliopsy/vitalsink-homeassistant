@@ -47,6 +47,9 @@
       "format_off": "Приемането от скриптове там е изключено или това не е vitalsink. Който поддържа vitalsink, може да го включи с VITALSINK_ADAPTERS=generic.",
       "unexpected_answer": "vitalsink има проблем в момента. Опитайте по-късно."
     },
+    "create_entry": {
+      "default": "Връзката е готова. Сега изберете какво да се изпраща. По-късно ще го намерите в **Настройки**, **Устройства и услуги**, **vitalsink**."
+    },
     "abort": {
       "reauth_successful": "Връзката работи отново.",
       "reconfigure_successful": "Запазено."

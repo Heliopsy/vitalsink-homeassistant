@@ -8,10 +8,10 @@ START = datetime.fromisoformat("2026-06-01T08:00:00+02:00").timestamp()
 
 
 def make(period: int = 60) -> Measurements:
-    # spec: values/Single measurements: Weight settles
     return Measurements("Scale", ZONE, period)
 
 
+# spec: values/Single measurements: Weight settles
 def test_only_the_settled_weight():
     m = make()
     assert m.feed(START, "weight", 40.0, "kg") == []

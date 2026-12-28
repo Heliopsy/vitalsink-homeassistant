@@ -9,6 +9,10 @@ The integration SHALL exchange an address and a pairing code for a token and kee
 - **WHEN** a person enters an https address and a valid code
 - **THEN** an entry is created and holds the token but not the code
 
+#### Scenario: What comes next
+- **WHEN** an entry was created
+- **THEN** the form for a machine opens if a known one exists, else the form for values
+
 #### Scenario: Something is wrong
 - **WHEN** the server cannot be reached, its certificate is not trusted, the code is refused, or the generic format is off
 - **THEN** the form stays open and names that problem

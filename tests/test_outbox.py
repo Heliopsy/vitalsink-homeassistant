@@ -86,7 +86,6 @@ async def test_large_queue(hass, make_entry, server, settle):
 # spec: delivery/Nothing is lost while the server is away: Server away, then a restart
 # spec: delivery/Show how it is going: Server away
 async def test_server_away_and_restart(hass, make_entry, server, settle):
-    # spec: connection/Ask again when the token is refused: Device revoked
     server.error = aiohttp.ClientConnectionError("https://vitalsink.example is away")
     entry = await make_entry(values(WEIGHT))
     entry.runtime_data.add([reading(1), reading(2)])
@@ -101,8 +100,8 @@ async def test_server_away_and_restart(hass, make_entry, server, settle):
     assert hass.states.get("sensor.anna_last_problem").state == "none"
 
 
+# spec: connection/Ask again when the token is refused: Device revoked
 async def test_token_refused(hass, make_entry, server, settle):
-    # spec: delivery/Refused items are shown: One bad item
     server.answers = [(401, {})]
     entry = await make_entry(values(WEIGHT))
     entry.runtime_data.add([reading(1)])
@@ -120,6 +119,7 @@ async def test_token_refused(hass, make_entry, server, settle):
     assert len(server.readings) == 1
 
 
+# spec: delivery/Refused items are shown: One bad item
 async def test_one_bad_item(hass, make_entry, server, settle, hass_client):
     server.answers = [(422, {"error": "must not be below 0", "position": "readings[1].value"})]
     entry = await make_entry(values(WEIGHT))

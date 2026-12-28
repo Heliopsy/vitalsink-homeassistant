@@ -183,7 +183,6 @@ def test_drop_and_never_back():
 
 
 def test_zeros_right_after_connecting():
-    # spec: workouts/One workout per use: Restart of Home Assistant
     """The walking pad integration reports "stopped" and 0 until the first message."""
     pad = Pad()
     pad.walk(5 * MINUTE)
@@ -202,6 +201,7 @@ def test_zeros_right_after_connecting():
     assert workout.start == START
 
 
+# spec: workouts/One workout per use: Restart of Home Assistant
 def test_restart_of_home_assistant():
     pad = Pad()
     pad.walk(5 * MINUTE)
