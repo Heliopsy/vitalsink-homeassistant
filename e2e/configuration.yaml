@@ -1,0 +1,38 @@
+# Synthetic devices. The driver moves the helpers. The pad is in king_smith/.
+frontend:
+config:
+history:
+api:
+recorder:
+  commit_interval: 1
+homeassistant:
+  time_zone: Europe/Berlin
+  unit_system: metric
+logger:
+  default: warning
+  logs:
+    custom_components.vitalsink: debug
+
+input_boolean:
+  reachable:
+input_select:
+  state:
+    options: [stopped, starting, active, paused]
+input_number:
+  seconds: {min: 0, max: 100000, step: 1}
+  speed: {min: 0, max: 12, step: 0.1}
+  scale: {min: 0, max: 300, step: 0.1}
+
+template:
+  - sensor:
+      - name: Scale weight
+        unique_id: scale_weight
+        state: "{{ states('input_number.scale') }}"
+        unit_of_measurement: kg
+        device_class: weight
+        state_class: measurement
+      - name: Living room temperature
+        unique_id: living_room
+        state: "21"
+        unit_of_measurement: °C
+        device_class: temperature

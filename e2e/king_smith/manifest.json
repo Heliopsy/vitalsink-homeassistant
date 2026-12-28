@@ -1,0 +1,11 @@
+{
+  "domain": "king_smith",
+  "name": "Synthetic walking pad",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/Heliopsy/vitalsink-homeassistant",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.0.1"
+}
