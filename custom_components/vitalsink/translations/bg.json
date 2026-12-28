@@ -11,7 +11,7 @@
         },
         "data_description": {
           "name": "Например човекът, чиито са данните.",
-          "url": "Както в браузъра, например https://vitalsink.example",
+          "url": "Както в браузъра, например vitalsink.example",
           "code": "Например ABCDE-FGHJK-LMNPQ"
         }
       },
@@ -33,7 +33,7 @@
           "code": "Код за свързване"
         },
         "data_description": {
-          "url": "Както в браузъра, например https://vitalsink.example",
+          "url": "Както в браузъра, например vitalsink.example",
           "code": "Например ABCDE-FGHJK-LMNPQ"
         }
       }
