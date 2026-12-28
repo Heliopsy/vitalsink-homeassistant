@@ -24,6 +24,7 @@ PAD = {
     "steps": "sensor.pad_steps",
     "calories": "sensor.pad_calories",
 }
+KG = {"unit_of_measurement": "kg"}
 UNITS = {"speed": "km/h", "duration": "s", "distance": "km", "steps": "steps", "calories": "kcal"}
 
 

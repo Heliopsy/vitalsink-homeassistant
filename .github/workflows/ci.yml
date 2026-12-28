@@ -37,6 +37,7 @@ jobs:
       - run: npx --yes @fission-ai/openspec@2.4.2 validate --all --strict --no-interactive
         env:
           OPENSPEC_TELEMETRY: "0"
+      - run: python3 scripts/spec-coverage.py
   hassfest:
     runs-on: ubuntu-latest
     timeout-minutes: 10

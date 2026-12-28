@@ -11,6 +11,7 @@ def at(text: str) -> float:
 
 
 def run(daily: bool, *changes: tuple[str, float]) -> dict[str, float]:
+    # spec: values/Counters are never counted twice: Reset
     counter = DayCounter(daily, ZONE)
     for when, value in changes:
         counter.feed(at(when), value)
@@ -19,7 +20,6 @@ def run(daily: bool, *changes: tuple[str, float]) -> dict[str, float]:
     return {day: total for day, total in counter.days.items() if total}
 
 
-# spec: values/Counters are never counted twice
 def test_running_counter_with_reset():
     assert run(
         False,
@@ -73,6 +73,7 @@ def test_daily_total():
     ) == {"2026-06-01": 5000, "2026-06-02": 800}
 
 
+# spec: values/Counters are never counted twice: Late delivery of a daily total
 def test_daily_total_that_arrives_late():
     assert run(
         True,
@@ -99,6 +100,7 @@ def test_same_value_again_is_nothing_new():
     assert counter.feed(at("2026-06-02T08:00"), 5000) is None
 
 
+# spec: values/Counters are never counted twice: Midnight and daylight saving time
 def test_days_with_23_and_25_hours():
     for day, start, end in [
         ("2026-03-29", "2026-03-29T00:00:00+01:00", "2026-03-29T23:59:59+02:00"),
@@ -129,7 +131,6 @@ def test_history_never_lowers_a_day():
     assert counter.days["2026-06-01"] == 1200
 
 
-# spec: workouts/One workout per use
 def test_new_start_soon_passes_a_low_old_value():
     meter = Meter()
     values = [35, 0, 10, 20, 30, 40, 64]

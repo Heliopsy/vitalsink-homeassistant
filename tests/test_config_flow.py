@@ -17,12 +17,12 @@ INPUT = {"name": "Anna", "url": f"{ADDRESS}/devices/connect/script", "code": " a
 
 
 async def start(hass):
+    # spec: connection/Pair with a code: Right code
     return await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
 
 
-# spec: connection/Pair with a code
 async def test_pair(hass, aioclient_mock):
     aioclient_mock.post(PAIR, json={"token": "secret-token", "max_bytes": 4_194_304})
     flow = await start(hass)
@@ -37,6 +37,8 @@ async def test_pair(hass, aioclient_mock):
     assert aioclient_mock.mock_calls[0][2] == {"code": "ABCDE-FGHJK-LMNPQ"}
 
 
+# spec: connection/Pair with a code: Something is wrong
+# spec: connection/Only the configured address: Redirect
 @pytest.mark.parametrize(
     ("answer", "errors"),
     [
@@ -54,6 +56,7 @@ async def test_pair(hass, aioclient_mock):
     ],
 )  # fmt: skip
 async def test_pairing_goes_wrong_and_then_right(hass, aioclient_mock, answer, errors):
+    # spec: connection/Encrypted connection only: Plain http in the network
     aioclient_mock.post(PAIR, **answer)
     flow = await start(hass)
     result = await hass.config_entries.flow.async_configure(flow["flow_id"], INPUT)
@@ -65,7 +68,6 @@ async def test_pairing_goes_wrong_and_then_right(hass, aioclient_mock, answer, e
     assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
-# spec: connection/Encrypted connection only
 @pytest.mark.parametrize(
     ("url", "error"),
     [
@@ -135,6 +137,8 @@ def suggested(result, field):
 
 @pytest.fixture
 def home(hass):
+    # spec: values/Suggest what fits: Scale and room thermometer
+    # spec: values/Suggest what fits: Not in the list
     for entity, value, unit, more in [
         ("sensor.scale_weight", "71.4", "kg", {"device_class": "weight"}),
         ("sensor.watch_pulse", "62", "bpm", {}),
@@ -150,7 +154,6 @@ def home(hass):
         hass.states.async_set(entity, value, attributes)
 
 
-# spec: values/Suggest what fits
 async def test_values(hass, make_entry, home):
     entry = await make_entry()
     result = await add(hass, entry, "values")
@@ -269,7 +272,8 @@ def pad_device(hass, entity_registry):
 MORE = {"min_minutes": 2, "break_minutes": 10, "expire_hours": 48, "per_workout": True}
 
 
-# spec: workouts/Presets are data
+# spec: workouts/Presets are data: Walking pad
+# spec: workouts/Ask who it was: Setup
 async def test_walking_pad(hass, make_entry, pad_device):
     entry = await make_entry()
     result = await add(hass, entry, "workout")
@@ -289,7 +293,6 @@ async def test_walking_pad(hass, make_entry, pad_device):
     result = await go(hass, result, states)
     assert result["errors"] == {"base": "state_twice"}
     result = await go(hass, result, {**states, "paused_states": ["paused"]})
-    # spec: workouts/Ask who it was, scenario Setup
     assert result["step_id"] == "people"
     [shared] = [key for key in result["data_schema"].schema if key == "shared"]
     assert not callable(shared.default)

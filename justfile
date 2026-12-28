@@ -12,6 +12,7 @@ test *args:
 
 spec:
     OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive
+    python3 scripts/spec-coverage.py
 
 # A real Home Assistant against a real vitalsink, in Podman. Takes about 8 minutes.
 e2e:

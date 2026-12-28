@@ -8,10 +8,10 @@ START = datetime.fromisoformat("2026-06-01T08:00:00+02:00").timestamp()
 
 
 def make(period: int = 60) -> Measurements:
+    # spec: values/Single measurements: Weight settles
     return Measurements("Scale", ZONE, period)
 
 
-# spec: values/Single measurements
 def test_only_the_settled_weight():
     m = make()
     assert m.feed(START, "weight", 40.0, "kg") == []
@@ -33,6 +33,7 @@ def test_only_the_settled_weight():
     assert m.next_due is None
 
 
+# spec: values/Single measurements: Restart
 def test_same_value_after_a_restart():
     m = make()
     m.feed(START, "weight", 71.4, "kg")
@@ -49,6 +50,7 @@ def test_value_from_before_the_setup():
     assert m.next_due is None
 
 
+# spec: values/Single measurements: Blood pressure
 def test_blood_pressure_is_one_record():
     m = make()
     m.feed(START, "blood_pressure_systolic", 118, "mmHg")
@@ -62,6 +64,7 @@ def test_blood_pressure_is_one_record():
     assert [r["value"] for r in item.readings] == [121, 76]
 
 
+# spec: values/Single measurements: Pulse every second
 def test_pulse_is_thinned_out():
     m = make()
     items = [i for s in range(180) for i in m.feed(START + s, "heart_rate", 60 + s, "bpm")]

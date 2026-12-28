@@ -21,7 +21,7 @@ ROOT = Path(presets.__file__).parent
 SECRETS = [TOKEN, "vitalsink.example", "71.37", "sensor.", "Secret name", "Anna", "Pad"]
 
 
-# spec: connection/Private diagnostics and logs
+# spec: connection/Private diagnostics and logs: Download diagnostics
 async def test_diagnostics_and_logs(hass, make_entry, server, settle, freezer, hass_client, caplog):
     caplog.set_level(logging.DEBUG, logger="custom_components.vitalsink")
     server.error = aiohttp.ClientConnectionError("https://vitalsink.example refused")

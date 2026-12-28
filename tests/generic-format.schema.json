@@ -71,7 +71,25 @@
             "moderate_activity",
             "vigorous_activity",
             "hydration",
-            "skin_temperature_change"
+            "skin_temperature_change",
+            "vo2_max_cycling",
+            "vo2_max_rowing",
+            "fitness_age",
+            "body_battery_highest",
+            "body_battery_lowest",
+            "body_battery_wake",
+            "stress_rest",
+            "stress_low",
+            "stress_medium",
+            "stress_high",
+            "sedentary_time",
+            "bmi",
+            "step_goal",
+            "intensity_goal",
+            "sleep_need",
+            "hrv_week",
+            "hrv_range_low",
+            "hrv_range_high"
           ]
         },
         "value": {"type": "number", "minimum": -1000000000, "maximum": 1000000000},
@@ -81,11 +99,19 @@
       },
       "allOf": [
         {
+          "if": {"properties": {"metric": {"enum": ["fitness_age"]}}},
+          "then": {"properties": {"unit": {"enum": ["years"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["bmi"]}}},
+          "then": {"properties": {"unit": {"enum": ["kg/m2"]}}}
+        },
+        {
           "if": {"properties": {"metric": {"enum": ["heart_rate", "resting_heart_rate"]}}},
           "then": {"properties": {"unit": {"enum": ["bpm"]}}}
         },
         {
-          "if": {"properties": {"metric": {"enum": ["hrv_rmssd", "hrv_sdnn"]}}},
+          "if": {"properties": {"metric": {"enum": ["hrv_rmssd", "hrv_sdnn", "hrv_week", "hrv_range_low", "hrv_range_high"]}}},
           "then": {"properties": {"unit": {"enum": ["ms", "s"]}}}
         },
         {
@@ -109,11 +135,11 @@
           "then": {"properties": {"unit": {"enum": ["mg/dL", "mmol/L"]}}}
         },
         {
-          "if": {"properties": {"metric": {"enum": ["vo2_max"]}}},
+          "if": {"properties": {"metric": {"enum": ["vo2_max", "vo2_max_cycling", "vo2_max_rowing"]}}},
           "then": {"properties": {"unit": {"enum": ["mL/kg/min"]}}}
         },
         {
-          "if": {"properties": {"metric": {"enum": ["stress", "body_battery", "sleep_score", "readiness_score"]}}},
+          "if": {"properties": {"metric": {"enum": ["stress", "body_battery", "sleep_score", "readiness_score", "body_battery_highest", "body_battery_lowest", "body_battery_wake"]}}},
           "then": {"properties": {"unit": {"enum": ["points"]}}}
         },
         {
@@ -125,7 +151,7 @@
           "then": {"properties": {"unit": {"enum": ["cm", "ft", "in", "km", "m", "mi", "mm", "yd"]}}}
         },
         {
-          "if": {"properties": {"metric": {"enum": ["steps", "floors"]}}},
+          "if": {"properties": {"metric": {"enum": ["steps", "floors", "step_goal"]}}},
           "then": {"properties": {"unit": {"enum": ["count"]}}}
         },
         {
@@ -133,7 +159,7 @@
           "then": {"properties": {"unit": {"enum": ["J", "kJ", "kcal"]}}}
         },
         {
-          "if": {"properties": {"metric": {"enum": ["moderate_activity", "vigorous_activity"]}}},
+          "if": {"properties": {"metric": {"enum": ["moderate_activity", "vigorous_activity", "stress_rest", "stress_low", "stress_medium", "stress_high", "sedentary_time", "intensity_goal", "sleep_need"]}}},
           "then": {"properties": {"unit": {"enum": ["h", "min", "ms", "s"]}}}
         },
         {

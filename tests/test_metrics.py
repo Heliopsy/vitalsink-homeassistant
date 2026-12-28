@@ -8,14 +8,14 @@ from custom_components.vitalsink.metrics import METRICS, Candidate, fitting, sug
 SCHEMA = json.loads((Path(__file__).parent / "generic-format.schema.json").read_text())
 
 
-# spec: values/Suggest what fits
 def test_every_metric_and_unit_is_accepted_by_vitalsink():
     reading = SCHEMA["$defs"]["reading"]
-    assert set(METRICS) == set(reading["properties"]["metric"]["enum"])
+    # Newer versions of vitalsink have more. An older one would refuse those.
+    assert set(METRICS) <= set(reading["properties"]["metric"]["enum"])
     for rule in reading["allOf"]:
         if "unit" not in rule["then"]["properties"]:
             continue
-        for metric in rule["if"]["properties"]["metric"]["enum"]:
+        for metric in set(METRICS) & set(rule["if"]["properties"]["metric"]["enum"]):
             units = set(METRICS[metric].units.values())
             assert units <= set(rule["then"]["properties"]["unit"]["enum"]), metric
 

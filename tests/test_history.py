@@ -63,7 +63,8 @@ SCALE = {
 }
 
 
-# spec: history/Send older data
+# spec: history/Send older data: Preview
+# spec: history/Send older data: Repeat
 async def test_preview_send_and_repeat(hass, past, make_entry, server, settle):
     entry = await make_entry(values(SCALE), workout())
     preview = await send(hass, entry)
@@ -92,6 +93,7 @@ async def test_preview_send_and_repeat(hass, past, make_entry, server, settle):
     assert len({w["id"] for w in server.workouts}) == 2
 
 
+# spec: history/Send older data: Repeat
 async def test_live_and_history_agree(hass, recorder_mock, make_entry, server, settle, freezer):
     from .test_live import advance, one_workout
 
@@ -118,6 +120,8 @@ async def test_live_and_history_agree(hass, recorder_mock, make_entry, server, s
     assert server.workouts == [live_workout]
 
 
+# spec: history/Send older data: Shared machine
+# spec: workouts/Ask who it was: Not mine or no answer
 async def test_shared_machine(hass, past, make_entry, server, settle):
     entry = await make_entry(workout(shared=True))
     preview = await send(hass, entry)
@@ -177,7 +181,6 @@ async def test_without_a_recorder(hass, make_entry):
     assert result["errors"] == {"base": "no_recorder"}
 
 
-# spec: history/Send older data
 async def test_bad_connection_and_resets(hass, recorder_mock, make_entry, server, settle, freezer):
     """A pad that drops its connection all the time, for days, with the counters starting again."""
     await hass.config.async_set_time_zone("Europe/Berlin")

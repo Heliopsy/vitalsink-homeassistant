@@ -71,7 +71,6 @@ class Pad:
         return self.done[0]
 
 
-# spec: workouts/One workout per use
 def test_simple_workout():
     pad = Pad()
     pad.counters()
@@ -107,6 +106,7 @@ def test_message_fits_the_format():
     assert workout.workout["start"] == "2026-06-01T18:00:00+02:00"
 
 
+# spec: workouts/One workout per use: Pause
 @pytest.mark.parametrize("state", [Activity.PAUSED, Activity.STOPPED])
 def test_pause(state):
     pad = Pad()
@@ -122,6 +122,7 @@ def test_pause(state):
     assert {p["speed"] for p in workout.curve if 310 < p["t"] < 590} == {0}
 
 
+# spec: workouts/One workout per use: Pause
 def test_counters_start_again_after_a_pause():
     pad = Pad()
     pad.walk(5 * MINUTE)
@@ -145,6 +146,7 @@ def test_long_break_makes_two_workouts_without_counting_twice():
     assert pad.done[0].end == START + 300
 
 
+# spec: workouts/One workout per use: Bluetooth drop
 def test_bluetooth_drop():
     pad = Pad()
     pad.walk(5 * MINUTE)
@@ -181,6 +183,7 @@ def test_drop_and_never_back():
 
 
 def test_zeros_right_after_connecting():
+    # spec: workouts/One workout per use: Restart of Home Assistant
     """The walking pad integration reports "stopped" and 0 until the first message."""
     pad = Pad()
     pad.walk(5 * MINUTE)
@@ -199,7 +202,6 @@ def test_zeros_right_after_connecting():
     assert workout.start == START
 
 
-# spec: workouts/One workout per use, scenario Restart of Home Assistant
 def test_restart_of_home_assistant():
     pad = Pad()
     pad.walk(5 * MINUTE)
@@ -229,6 +231,7 @@ def test_long_restart_waits_for_the_device_before_it_decides():
     assert pad.done[0].end == seen
 
 
+# spec: workouts/One workout per use: Old totals on the display
 def test_old_totals_on_the_display():
     pad = Pad()
     pad.seconds = 1800
