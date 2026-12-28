@@ -44,7 +44,7 @@ A small state machine: idle, running, break. A break is a pause, a stop or a los
 
 - A break shorter than the limit (10 minutes, can be changed) belongs to the workout.
 - After a lost connection the limit is 30 minutes. After that the workout is sent. If the machine is still running when it returns, a second workout starts, and only what was added since is counted.
-- Some integrations report 0 for a moment after connecting. A fall that is made up for within a minute is therefore not a new start.
+- Some integrations report 0 for a moment after connecting. A fall that is made up for within a minute, in one jump, is therefore not a new start. A counter that climbs in steps did start again.
 - Totals are increases since the last value known before the workout. A fall means that the machine started its counter again. Without a known value, a machine that counts per workout is trusted from 0.
 - The workout ends when the machine was last running, not when the limit is over.
 - State is stored on disk, so a restart is only another lost connection.

@@ -175,3 +175,42 @@ async def test_without_a_recorder(hass, make_entry):
         flow["flow_id"], {"since": "2026-06-01", "again": False}
     )
     assert result["errors"] == {"base": "no_recorder"}
+
+
+# spec: history/Send older data
+async def test_bad_connection_and_resets(hass, recorder_mock, make_entry, server, settle, freezer):
+    """A pad that drops its connection all the time, for days, with the counters starting again."""
+    await hass.config.async_set_time_zone("Europe/Berlin")
+    freezer.move_to("2026-06-01T06:00:00Z")
+
+    async def at(seconds):
+        freezer.tick(timedelta(seconds=seconds))
+        await hass.async_block_till_done()
+
+    for _ in range(3):
+        for _ in range(20):  # nobody walks, but it comes and goes
+            show_pad(hass, "stopped", 0)
+            await at(300)
+            show_pad(hass, "unavailable")
+            await at(300)
+        show_pad(hass, "active", 0)
+        for done in range(30, 1201, 30):
+            await at(30)
+            if done % 300 == 150:
+                show_pad(hass, "unavailable")
+                await at(20)
+                show_pad(hass, "stopped", 0)  # what it says before the first real answer
+                await at(1)
+            show_pad(hass, "active", done)
+        await at(5)
+        show_pad(hass, "unavailable")
+        await at(20 * 3600)
+    await async_wait_recording_done(hass)
+    entry = await make_entry(workout(shared=True))
+    preview = await send(hass, entry, all_mine=True)
+    assert len(preview["workouts"]) == 3
+    await send(hass, entry, preview=False, all_mine=True)
+    await settle()
+    totals = [w["details"]["totals"] for w in server.workouts]
+    assert totals == [{"distance_m": 1200, "energy_kcal": 120}] * 3
+    assert [r["value"] for r in server.readings] == [2400] * 3

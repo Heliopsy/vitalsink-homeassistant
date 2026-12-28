@@ -55,7 +55,9 @@ class Meter:
             self._high = None
         elif value >= last:
             increase = value - last
-            self._since_fall += increase
+            if increase:
+                # It climbs again, so it did start again. A glitch jumps back at once.
+                self._high = None
         elif value > 0 and value >= last * _CORRECTION:
             return 0
         else:

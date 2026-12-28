@@ -127,3 +127,17 @@ def test_history_never_lowers_a_day():
     assert counter.days["2026-06-01"] == 900
     counter.raise_to("2026-06-01", 1200, 0)
     assert counter.days["2026-06-01"] == 1200
+
+
+# spec: workouts/One workout per use
+def test_new_start_soon_passes_a_low_old_value():
+    meter = Meter()
+    values = [35, 0, 10, 20, 30, 40, 64]
+    increases = [meter.feed(1000 + 5 * i, value) for i, value in enumerate(values)]
+    assert sum(increases[1:]) == 64
+
+
+def test_glitch_jumps_back_at_once():
+    meter = Meter()
+    increases = [meter.feed(1000 + 5 * i, v) for i, v in enumerate([35, 0, 0, 36, 40])]
+    assert sum(increases[1:]) == 5
