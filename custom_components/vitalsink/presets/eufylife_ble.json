@@ -1,0 +1,13 @@
+{
+  "id": "eufylife_ble",
+  "name": "EufyLife scale",
+  "integration": "eufylife_ble",
+  "kind": "values",
+  "source": "https://github.com/home-assistant/core/tree/2026.10.4/homeassistant/components/eufylife_ble",
+  "read_version": "2026.10.4",
+  "metrics": {
+    "real_time_weight": null,
+    "weight": "weight",
+    "heart_rate": "heart_rate"
+  }
+}

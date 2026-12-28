@@ -1,0 +1,13 @@
+{
+  "id": "medisanabp_ble",
+  "name": "Medisana blood pressure monitor",
+  "integration": "medisanabp_ble",
+  "kind": "values",
+  "source": "https://github.com/bkbilly/medisanabp_ble",
+  "read_version": "1.3.0",
+  "metrics": {
+    "systolic": "blood_pressure_systolic",
+    "diastolic": "blood_pressure_diastolic",
+    "pulse": "heart_rate"
+  }
+}

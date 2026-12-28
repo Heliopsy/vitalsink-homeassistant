@@ -1,0 +1,20 @@
+{
+  "id": "ftms",
+  "name": "Fitness machine (FTMS)",
+  "integration": "ftms",
+  "kind": "workout",
+  "source": "https://github.com/dudanov/hassio-ftms",
+  "read_version": "0.24.6",
+  "activity": null,
+  "counters_per_workout": true,
+  "roles": {
+    "speed": "speed_instant",
+    "duration": "time_elapsed",
+    "distance": "distance_total",
+    "steps": "step_count",
+    "calories": "energy_total",
+    "heart_rate": "heart_rate"
+  },
+  "active": [],
+  "paused": []
+}

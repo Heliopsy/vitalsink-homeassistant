@@ -1,0 +1,19 @@
+{
+  "id": "omron",
+  "name": "Omron",
+  "integration": "omron",
+  "kind": "values",
+  "source": "https://github.com/eigger/hass-omron",
+  "read_version": "4.10.6",
+  "metrics": {
+    "blood_pressure_systolic": "blood_pressure_systolic",
+    "blood_pressure_systolic_mmHg": "blood_pressure_systolic",
+    "blood_pressure_diastolic": "blood_pressure_diastolic",
+    "blood_pressure_diastolic_mmHg": "blood_pressure_diastolic",
+    "heart_rate": "heart_rate",
+    "heart_rate_bpm": "heart_rate",
+    "weight": "weight",
+    "weight_kg": "weight",
+    "body_fat_percent": "body_fat"
+  }
+}

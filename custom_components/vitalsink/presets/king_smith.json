@@ -1,0 +1,26 @@
+{
+  "id": "king_smith",
+  "name": "KingSmith WalkingPad",
+  "integration": "king_smith",
+  "kind": "workout",
+  "source": "https://github.com/mcdax/hass-walkingpad",
+  "read_version": "1.2.4",
+  "activity": "walking",
+  "counters_per_workout": true,
+  "roles": {
+    "state": "walkingpad_state",
+    "speed": "walkingpad_current_speed",
+    "duration": "walkingpad_duration",
+    "distance": "walkingpad_distance",
+    "steps": "walkingpad_steps",
+    "calories": "walkingpad_calories",
+    "heart_rate": "walkingpad_heart_rate"
+  },
+  "active": [
+    "active",
+    "starting"
+  ],
+  "paused": [
+    "paused"
+  ]
+}

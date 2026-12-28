@@ -1,0 +1,13 @@
+{
+  "id": "xiaomi_ble",
+  "name": "Xiaomi scale",
+  "integration": "xiaomi_ble",
+  "kind": "values",
+  "source": "https://github.com/home-assistant/core/tree/2026.10.4/homeassistant/components/xiaomi_ble",
+  "read_version": "2026.10.4",
+  "metrics": {
+    "mass_non_stabilized": null,
+    "mass": "weight",
+    "heart_rate": "heart_rate"
+  }
+}

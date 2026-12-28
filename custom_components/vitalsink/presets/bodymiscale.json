@@ -1,0 +1,17 @@
+{
+  "id": "bodymiscale",
+  "name": "Body Miscale",
+  "integration": "bodymiscale",
+  "kind": "values",
+  "source": "https://github.com/dckiller51/bodymiscale",
+  "read_version": "2026.12.2",
+  "metrics": {
+    "weight": "weight",
+    "body_fat": "body_fat",
+    "water": "body_water",
+    "lean_body_mass": "lean_mass",
+    "muscle_mass": "muscle_mass",
+    "bone_mass": "bone_mass",
+    "basal_metabolism": null
+  }
+}

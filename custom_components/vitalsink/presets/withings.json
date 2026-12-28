@@ -1,0 +1,23 @@
+{
+  "id": "withings",
+  "name": "Withings",
+  "integration": "withings",
+  "kind": "values",
+  "source": "https://github.com/home-assistant/core/tree/2026.10.4/homeassistant/components/withings",
+  "read_version": "2026.10.4",
+  "metrics": {
+    "weight_kg": "weight",
+    "fat_ratio_pct": "body_fat",
+    "fat_free_mass_kg": "lean_mass",
+    "muscle_mass_kg": "muscle_mass",
+    "bone_mass_kg": "bone_mass",
+    "height_m": "height",
+    "body_temperature_c": "body_temperature",
+    "systolic_blood_pressure_mmhg": "blood_pressure_systolic",
+    "diastolic_blood_pressure_mmhg": "blood_pressure_diastolic",
+    "heart_pulse_bpm": "heart_rate",
+    "spo2_pct": "oxygen_saturation",
+    "fat_mass_kg": null,
+    "hydration": null
+  }
+}
