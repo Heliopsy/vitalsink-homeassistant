@@ -108,6 +108,15 @@ def _list(options: list[str], translation_key: str) -> SelectSelector:
     )
 
 
+def _choice(name: str, chosen: str | None) -> probatio.Marker:
+    """Return the key of a field that needs an answer.
+
+    The frontend fills a required choice with its first option. Without a suggestion that would
+    be a guess, so the field is optional there and is checked here.
+    """
+    return probatio.Required(name, default=chosen) if chosen else probatio.Optional(name)
+
+
 def _whole_number(low: int, high: int, unit: str) -> Any:
     selector = NumberSelector(
         NumberSelectorConfig(
@@ -340,28 +349,32 @@ class ValuesFlow(_SourceFlow):
             self._labels = {label(self.hass, entity): entity for entity in entities}
         else:
             chosen = {self._labels[text]: metric for text, metric in user_input.items()}
-            if len(set(chosen.values())) < len(chosen):
+            errors = {text: "choose" for text in self._labels if text not in user_input}
+            if errors:
+                pass
+            elif len(set(chosen.values())) < len(chosen):
                 errors["base"] = "metric_twice"
             else:
                 for entity, metric in chosen.items():
                     entities[entity] = {**entities[entity], CONF_METRIC: metric}
                 return await self.async_step_details()
         schema: dict[Any, Any] = {}
-        suggested = dict(user_input or {})
         for text, entity in self._labels.items():
-            schema[probatio.Required(text)] = SelectSelector(
+            options = fitting(self._units[entity])
+            before = entities[entity].get(CONF_METRIC) or self._suggested[entity]
+            chosen_before = (user_input or {}).get(text) or before
+            if not chosen_before and len(options) == 1:
+                chosen_before = options[0]
+            schema[_choice(text, chosen_before)] = SelectSelector(
                 SelectSelectorConfig(
-                    options=fitting(self._units[entity]),
+                    options=options,
                     translation_key="metric",
                     mode=SelectSelectorMode.DROPDOWN,
                 )
             )
-            before = entities[entity].get(CONF_METRIC) or self._suggested[entity]
-            if text not in suggested and before:
-                suggested[text] = before
         return self.async_show_form(
             step_id="metrics",
-            data_schema=self.add_suggested_values_to_schema(probatio.Schema(schema), suggested),
+            data_schema=probatio.Schema(schema),
             errors=errors,
         )
 
@@ -471,6 +484,8 @@ class WorkoutFlow(_SourceFlow):
             roles = {str(role): user_input[role] for role in Role if user_input.get(role)}
             if problem := self._check_name(name):
                 errors[CONF_NAME] = problem
+            elif not user_input.get(CONF_ACTIVITY):
+                errors[CONF_ACTIVITY] = "choose"
             elif not any(role in roles for role in TELLS_ACTIVITY):
                 errors["base"] = "nothing_tells"
             else:
@@ -485,7 +500,7 @@ class WorkoutFlow(_SourceFlow):
                 return await self.async_step_states()
         schema: dict[Any, Any] = {
             probatio.Required(CONF_NAME): TextSelector(),
-            probatio.Required(CONF_ACTIVITY): SelectSelector(
+            _choice(CONF_ACTIVITY, (user_input or self._data).get(CONF_ACTIVITY)): SelectSelector(
                 SelectSelectorConfig(options=ACTIVITIES, translation_key="activity")
             ),
         }
@@ -500,7 +515,6 @@ class WorkoutFlow(_SourceFlow):
                 )
         suggested = user_input or {
             CONF_NAME: self._data.get(CONF_NAME),
-            CONF_ACTIVITY: self._data.get(CONF_ACTIVITY),
             **before,
         }
         return self.async_show_form(
@@ -550,7 +564,11 @@ class WorkoutFlow(_SourceFlow):
     ) -> SubentryFlowResult:
         """Ask who uses the machine, and the limits."""
         steps = Role.STEPS in self._data[CONF_ROLES]
-        if user_input is not None:
+        errors = {}
+        if user_input is not None and CONF_SHARED not in user_input:
+            errors[CONF_SHARED] = "choose"
+            self._data |= {CONF_SEND_STEPS: user_input.get(CONF_SEND_STEPS), **user_input["more"]}
+        elif user_input is not None:
             return self._finish(
                 {
                     **self._data,
@@ -560,14 +578,11 @@ class WorkoutFlow(_SourceFlow):
                 }
             )
         data = self._data
-        shared: dict[bool | None, str] = {True: "yes", False: "no"}
-        schema: dict[Any, Any] = {
-            # Without a default, because a wrong guess would mix up the data of two people.
-            probatio.Required(
-                CONF_SHARED,
-                default=shared.get(data.get(CONF_SHARED), probatio.UNDEFINED),
-            ): _list(["no", "yes"], "shared")
-        }
+        shared = None
+        if CONF_SHARED in data:
+            shared = "yes" if data[CONF_SHARED] else "no"
+        # A wrong guess would mix up the data of two people.
+        schema: dict[Any, Any] = {_choice(CONF_SHARED, shared): _list(["no", "yes"], "shared")}
         if steps:
             default = data.get(CONF_SEND_STEPS, True)
             schema[probatio.Required(CONF_SEND_STEPS, default=default)] = BooleanSelector()
@@ -586,7 +601,9 @@ class WorkoutFlow(_SourceFlow):
             ): BooleanSelector(),
         }
         schema[probatio.Required("more")] = section(probatio.Schema(more), {"collapsed": True})
-        return self.async_show_form(step_id="people", data_schema=probatio.Schema(schema))
+        return self.async_show_form(
+            step_id="people", data_schema=probatio.Schema(schema), errors=errors
+        )
 
 
 class HistoryFlow(OptionsFlow):

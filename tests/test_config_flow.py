@@ -1,6 +1,7 @@
 """Every form, as a person would fill it in."""
 
 import aiohttp
+import probatio
 import pytest
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
@@ -131,6 +132,8 @@ def offered(result, field="entities"):
 def suggested(result, field):
     for key in result["data_schema"].schema:
         if key == field:
+            if isinstance(key, probatio.Required) and callable(key.default):
+                return key.default()
             return (key.description or {}).get("suggested_value")
     raise KeyError(field)
 
@@ -231,6 +234,10 @@ async def test_same_metric_twice(hass, make_entry, home):
         "Scale Weight (sensor.scale_weight)": "weight",
         "Odd Name (sensor.odd_name)": "weight",
     }
+    # Nothing suggests what "odd name" is, so somebody has to say it.
+    odd = "Odd Name (sensor.odd_name)"
+    result = await go(hass, result, {k: v for k, v in both.items() if k != odd})
+    assert result["errors"] == {odd: "choose"}
     result = await go(hass, result, both)
     assert result["errors"] == {"base": "metric_twice"}
 
@@ -312,7 +319,9 @@ async def test_walking_pad(hass, make_entry, pad_device):
     result = await go(hass, result, {**states, "paused_states": ["paused"]})
     assert result["step_id"] == "people"
     [shared] = [key for key in result["data_schema"].schema if key == "shared"]
-    assert not callable(shared.default)
+    assert isinstance(shared, probatio.Optional)  # the frontend would fill in a required one
+    result = await go(hass, result, {"send_steps": True, "more": MORE})
+    assert result["errors"] == {"shared": "choose"}
     result = await go(hass, result, {"shared": "yes", "send_steps": True, "more": MORE})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     [subentry] = entry.subentries.values()
@@ -337,6 +346,8 @@ async def test_other_machine(hass, make_entry, pad_device, entity_registry):
     result = await go(hass, result, {"machine": "other"})
     result = await go(hass, result, {"device": pad_device.id})
     assert {role: suggested(result, role) for role in KEYS} == PAD
+    result = await go(hass, result, {"name": "Bike"})
+    assert result["errors"] == {"activity": "choose"}
     result = await go(hass, result, {"name": "Bike", "activity": "biking_stationary"})
     assert result["errors"] == {"base": "nothing_tells"}
     result = await go(

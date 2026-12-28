@@ -82,3 +82,5 @@ Measurements keep their unit and vitalsink converts them. Counters are added up 
 - **One reading per hour for counters.** More detail, but corrections after late delivery get complicated and vitalsink shows days.
 - **Repair issues to ask who it was.** They are for problems. A question every day would teach people to ignore them.
 - **Conditional form fields.** They need Home Assistant 2026.11.
+
+The frontend of Home Assistant fills a required choice with its first option, even without a default. Choices that nobody may guess (whose machine it is, the kind of workout, an unknown metric) are therefore optional in the form and checked afterwards.

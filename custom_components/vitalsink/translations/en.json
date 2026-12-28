@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect vitalsink",
-        "description": "In vitalsink, open **Devices**, **Connect something**, **Your own script**, and create a code. It works once, for 20 minutes.",
+        "description": "In vitalsink, open **Devices**, **Connect something**, **Home Assistant**, and create a code. It works once, for 20 minutes. Older versions of vitalsink call it **Your own script**.",
         "data": {
           "name": "Name",
           "url": "Address of vitalsink",
@@ -17,7 +17,7 @@
       },
       "reauth_confirm": {
         "title": "Pair again",
-        "description": "vitalsink no longer accepts {name}. Create a new code there, **for the same person**, under **Devices**, **Connect something**, **Your own script**. What is waiting is sent afterwards.",
+        "description": "vitalsink no longer accepts {name}. Create a new code there, **for the same person**, under **Devices**, **Connect something**, **Home Assistant**. What is waiting is sent afterwards.",
         "data": {
           "code": "Pairing code"
         },
@@ -95,7 +95,8 @@
         "invalid_name": "Use 1 to 60 characters, without /.",
         "name_used": "Another source has this name.",
         "nothing_chosen": "Choose at least one sensor.",
-        "metric_twice": "Two sensors have the same meaning. Add the second one under another name."
+        "metric_twice": "Two sensors have the same meaning. Add the second one under another name.",
+        "choose": "Choose one."
       },
       "abort": {
         "nothing_fits": "No sensor here has a unit that vitalsink accepts.",
@@ -123,7 +124,7 @@
           }
         },
         "entities": {
-          "title": "What tells what?",
+          "title": "Which sensor shows what?",
           "description": "Check the suggestions. Leave empty what the machine does not have.",
           "data": {
             "name": "Name in vitalsink",
@@ -187,7 +188,8 @@
         "name_used": "Another source has this name.",
         "nothing_tells": "Choose at least one of these: running or not, speed, duration, distance or steps.",
         "nothing_chosen": "Choose at least one.",
-        "state_twice": "The same state cannot be both."
+        "state_twice": "The same state cannot be both.",
+        "choose": "Choose one."
       },
       "abort": {
         "reconfigure_successful": "Saved."

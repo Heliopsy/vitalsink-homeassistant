@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Свързване с vitalsink",
-        "description": "Във vitalsink отворете **Devices**, **Connect something**, **Your own script** и създайте код. Той работи веднъж, до 20 минути.",
+        "description": "Във vitalsink отворете **Devices**, **Connect something**, **Home Assistant** и създайте код. Той работи веднъж, до 20 минути. По-старите версии на vitalsink го наричат **Your own script**.",
         "data": {
           "name": "Име",
           "url": "Адрес на vitalsink",
@@ -17,7 +17,7 @@
       },
       "reauth_confirm": {
         "title": "Ново свързване",
-        "description": "vitalsink вече не приема {name}. Създайте там нов код **за същия човек** от **Devices**, **Connect something**, **Your own script**. Чакащите данни ще се изпратят след това.",
+        "description": "vitalsink вече не приема {name}. Създайте там нов код **за същия човек** от **Devices**, **Connect something**, **Home Assistant**. Чакащите данни ще се изпратят след това.",
         "data": {
           "code": "Код за свързване"
         },
@@ -95,7 +95,8 @@
         "invalid_name": "Използвайте от 1 до 60 знака, без /.",
         "name_used": "Вече има източник с това име.",
         "nothing_chosen": "Изберете поне един сензор.",
-        "metric_twice": "Два сензора имат едно и също значение. Добавете втория под друго име."
+        "metric_twice": "Два сензора имат едно и също значение. Добавете втория под друго име.",
+        "choose": "Изберете едно."
       },
       "abort": {
         "nothing_fits": "Тук няма сензор с мерна единица, която vitalsink приема.",
@@ -123,7 +124,7 @@
           }
         },
         "entities": {
-          "title": "Кое какво показва?",
+          "title": "Кой сензор какво показва?",
           "description": "Проверете предложенията. Оставете празно това, което уредът няма.",
           "data": {
             "name": "Име във vitalsink",
@@ -187,7 +188,8 @@
         "name_used": "Вече има източник с това име.",
         "nothing_tells": "Изберете поне едно от тези: работи или не, скорост, продължителност, разстояние или крачки.",
         "nothing_chosen": "Изберете поне едно.",
-        "state_twice": "Едно състояние не може да е и двете."
+        "state_twice": "Едно състояние не може да е и двете.",
+        "choose": "Изберете едно."
       },
       "abort": {
         "reconfigure_successful": "Запазено."

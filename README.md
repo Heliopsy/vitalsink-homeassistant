@@ -31,9 +31,9 @@ Or open **Settings > Marketplace**, choose **Add from link** and paste `https://
 
 ## Set up
 
-1. In vitalsink, open **Devices > Connect something > Your own script** and create a code. It works once, for 20 minutes.
+1. In vitalsink, open **Devices > Connect something > Home Assistant** and create a code. In vitalsink 0.6.0 and older, choose **Your own script** instead. It works once, for 20 minutes.
 2. In Home Assistant, open **Settings > Devices & services > Add integration**, search for vitalsink, and enter the address and the code. The address must start with `https://`. Only `localhost` may do without.
-3. Then add what to send, as often as you like:
+3. Home Assistant then asks what to send. To add more later, open **Settings > Devices & services > vitalsink**:
    - **Add a machine for workouts.** A known machine is offered by name. Check the suggestions and answer whether others use it too.
    - **Add values.** Choose sensors, check what they measure, done.
 
@@ -41,7 +41,7 @@ One connection belongs to one person. For a second person or server, add the int
 
 ### Older data
 
-Click the gear next to the connection. Choose a day, look at the preview and send it. Home Assistant keeps 10 days unless you changed that.
+On the page of vitalsink, click the gear next to the name of the connection. Choose a day, look at the preview and send it. Home Assistant keeps 10 days unless you changed that.
 
 ### If others use the machine too
 
