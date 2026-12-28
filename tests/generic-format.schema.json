@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vitalsink generic upload, version 1",
+  "description": "The server also checks what a schema cannot say: ends come after starts, sleep stages and curve points are in order, and times are not before 1970 or more than a day in the future.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "source"],
+  "properties": {
+    "format": {"const": "vitalsink-generic-1"},
+    "source": {
+      "description": "Name of the device or script. Data under another name is another source.",
+      "type": "string",
+      "pattern": "^[^/\\x00-\\x1f\\x7f]{1,60}$"
+    },
+    "readings": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/reading"}},
+    "sleep": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/sleep"}},
+    "workouts": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/workout"}},
+    "deletions": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/deletion"}}
+  },
+  "$defs": {
+    "time": {
+      "description": "RFC 3339 with an offset. Z means that the local time is unknown.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-](0[0-9]|1[0-7]):[0-5][0-9]|[+-]18:00)$"
+    },
+    "id": {
+      "description": "Stays the same when the record is corrected. Made from metric and start if missing.",
+      "type": "string",
+      "pattern": "^[ -~]{1,200}$"
+    },
+    "updated": {"description": "When the source last changed the record. The time of arrival if missing.", "$ref": "#/$defs/time"},
+    "positive": {"type": "number", "minimum": 0, "maximum": 1000000000},
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "value", "unit", "start"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "updated": {"$ref": "#/$defs/updated"},
+        "metric": {
+          "enum": [
+            "heart_rate",
+            "resting_heart_rate",
+            "hrv_rmssd",
+            "hrv_sdnn",
+            "respiratory_rate",
+            "oxygen_saturation",
+            "body_fat",
+            "body_water",
+            "body_temperature",
+            "blood_pressure_systolic",
+            "blood_pressure_diastolic",
+            "blood_glucose",
+            "vo2_max",
+            "stress",
+            "body_battery",
+            "sleep_score",
+            "readiness_score",
+            "weight",
+            "lean_mass",
+            "muscle_mass",
+            "bone_mass",
+            "height",
+            "distance",
+            "steps",
+            "floors",
+            "active_energy",
+            "resting_energy",
+            "total_energy",
+            "moderate_activity",
+            "vigorous_activity",
+            "hydration",
+            "skin_temperature_change"
+          ]
+        },
+        "value": {"type": "number", "minimum": -1000000000, "maximum": 1000000000},
+        "unit": {"type": "string"},
+        "start": {"$ref": "#/$defs/time"},
+        "end": {"description": "The same as start if missing.", "$ref": "#/$defs/time"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"metric": {"enum": ["heart_rate", "resting_heart_rate"]}}},
+          "then": {"properties": {"unit": {"enum": ["bpm"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["hrv_rmssd", "hrv_sdnn"]}}},
+          "then": {"properties": {"unit": {"enum": ["ms", "s"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["respiratory_rate"]}}},
+          "then": {"properties": {"unit": {"enum": ["breaths/min"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["oxygen_saturation", "body_fat", "body_water"]}}},
+          "then": {"properties": {"unit": {"enum": ["%", "fraction"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["body_temperature", "skin_temperature_change"]}}},
+          "then": {"properties": {"unit": {"enum": ["K", "degC", "degF"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["blood_pressure_systolic", "blood_pressure_diastolic"]}}},
+          "then": {"properties": {"unit": {"enum": ["kPa", "mmHg"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["blood_glucose"]}}},
+          "then": {"properties": {"unit": {"enum": ["mg/dL", "mmol/L"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["vo2_max"]}}},
+          "then": {"properties": {"unit": {"enum": ["mL/kg/min"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["stress", "body_battery", "sleep_score", "readiness_score"]}}},
+          "then": {"properties": {"unit": {"enum": ["points"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["weight", "lean_mass", "muscle_mass", "bone_mass"]}}},
+          "then": {"properties": {"unit": {"enum": ["g", "kg", "lb", "st"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["height", "distance"]}}},
+          "then": {"properties": {"unit": {"enum": ["cm", "ft", "in", "km", "m", "mi", "mm", "yd"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["steps", "floors"]}}},
+          "then": {"properties": {"unit": {"enum": ["count"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["active_energy", "resting_energy", "total_energy"]}}},
+          "then": {"properties": {"unit": {"enum": ["J", "kJ", "kcal"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["moderate_activity", "vigorous_activity"]}}},
+          "then": {"properties": {"unit": {"enum": ["h", "min", "ms", "s"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"enum": ["hydration"]}}},
+          "then": {"properties": {"unit": {"enum": ["L", "fl_oz_us", "mL"]}}}
+        },
+        {
+          "if": {"properties": {"metric": {"not": {"const": "skin_temperature_change"}}}},
+          "then": {"properties": {"value": {"minimum": 0}}}
+        }
+      ]
+    },
+    "sleep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "updated": {"$ref": "#/$defs/updated"},
+        "start": {"$ref": "#/$defs/time"},
+        "end": {"$ref": "#/$defs/time"},
+        "stages": {"type": "array", "items": {"$ref": "#/$defs/stage"}}
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "start", "end"],
+      "properties": {
+        "stage": {"enum": ["awake", "awake_in_bed", "out_of_bed", "in_bed", "unknown", "sleeping", "light", "deep", "rem"]},
+        "start": {"$ref": "#/$defs/time"},
+        "end": {"$ref": "#/$defs/time"}
+      }
+    },
+    "workout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["activity", "start", "end"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "updated": {"$ref": "#/$defs/updated"},
+        "activity": {
+          "description": "For example running, cycling or strength_training.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,59}$"
+        },
+        "start": {"$ref": "#/$defs/time"},
+        "end": {"$ref": "#/$defs/time"},
+        "details": {"$ref": "#/$defs/details"}
+      }
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "totals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "distance_m": {"$ref": "#/$defs/positive"},
+            "energy_kcal": {"$ref": "#/$defs/positive"},
+            "avg_hr": {"$ref": "#/$defs/positive"},
+            "max_hr": {"$ref": "#/$defs/positive"},
+            "elevation_gain_m": {"$ref": "#/$defs/positive"}
+          }
+        },
+        "curve": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["t"],
+            "properties": {
+              "t": {"description": "Seconds since the start.", "$ref": "#/$defs/positive"},
+              "hr": {"description": "Beats per minute.", "$ref": "#/$defs/positive"},
+              "speed": {"description": "Metres per second.", "$ref": "#/$defs/positive"},
+              "power": {"description": "Watts.", "$ref": "#/$defs/positive"},
+              "cadence": {"description": "Per minute.", "$ref": "#/$defs/positive"},
+              "lat": {"type": "number", "minimum": -90, "maximum": 90},
+              "lon": {"type": "number", "minimum": -180, "maximum": 180},
+              "alt": {"description": "Metres.", "type": "number", "minimum": -1000000000, "maximum": 1000000000}
+            }
+          }
+        }
+      }
+    },
+    "deletion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {"type": {"enum": ["reading", "sleep", "workout"]}, "id": {"$ref": "#/$defs/id"}}
+    }
+  }
+}
