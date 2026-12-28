@@ -9,9 +9,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SPECS = [p for p in ROOT.glob("openspec/**/spec.md") if "archive" not in p.parts]
-    *ROOT.glob("openspec/specs/*/spec.md"),
-    *ROOT.glob("openspec/changes/[!a]*/specs/*/spec.md"),
-]
 
 scenarios = {}
 for path in SPECS:
