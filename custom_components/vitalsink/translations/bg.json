@@ -1,0 +1,485 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Свързване с vitalsink",
+        "description": "Във vitalsink отворете **Devices**, **Connect something**, **Your own script** и създайте код. Той работи веднъж, до 20 минути.",
+        "data": {
+          "name": "Име",
+          "url": "Адрес на vitalsink",
+          "code": "Код за свързване"
+        },
+        "data_description": {
+          "name": "Например човекът, чиито са данните.",
+          "url": "Както в браузъра, например https://vitalsink.example",
+          "code": "Например ABCDE-FGHJK-LMNPQ"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ново свързване",
+        "description": "vitalsink вече не приема {name}. Създайте там нов код **за същия човек** от **Devices**, **Connect something**, **Your own script**. Чакащите данни ще се изпратят след това.",
+        "data": {
+          "code": "Код за свързване"
+        },
+        "data_description": {
+          "code": "Например ABCDE-FGHJK-LMNPQ"
+        }
+      },
+      "reconfigure": {
+        "title": "Промяна на адреса",
+        "description": "За нов адрес е нужен нов код, за същия човек.",
+        "data": {
+          "url": "Адрес на vitalsink",
+          "code": "Код за свързване"
+        },
+        "data_description": {
+          "url": "Както в браузъра, например https://vitalsink.example",
+          "code": "Например ABCDE-FGHJK-LMNPQ"
+        }
+      }
+    },
+    "error": {
+      "not_encrypted": "Този адрес не е криптиран. Използвайте адрес, който започва с https://.",
+      "invalid_address": "Това не е адрес.",
+      "wrong_code": "Кодът е грешен, вече е използван или е изтекъл. Създайте нов.",
+      "certificate": "Home Assistant няма доверие на сертификата на този адрес.",
+      "unreachable": "Адресът не отговаря. Работи ли vitalsink и има ли Home Assistant достъп до него?",
+      "format_off": "Приемането от скриптове там е изключено или това не е vitalsink. Който поддържа vitalsink, може да го включи с VITALSINK_ADAPTERS=generic.",
+      "unexpected_answer": "vitalsink има проблем в момента. Опитайте по-късно."
+    },
+    "abort": {
+      "reauth_successful": "Връзката работи отново.",
+      "reconfigure_successful": "Запазено."
+    }
+  },
+  "config_subentries": {
+    "values": {
+      "entry_type": "Стойности",
+      "initiate_flow": {
+        "user": "Добавяне на стойности",
+        "reconfigure": "Промяна"
+      },
+      "step": {
+        "user": {
+          "title": "Какво искате да изпращате?",
+          "description": "В списъка е това, което прилича на здравни данни. Съберете заедно нещата от едно устройство.",
+          "data": {
+            "name": "Име във vitalsink",
+            "entities": "Сензори",
+            "show_all": "Моят липсва, покажи още"
+          },
+          "data_description": {
+            "name": "vitalsink пази данните под това име. С друго име там става друго устройство.",
+            "show_all": "Тогава в списъка е всичко с подходяща мерна единица."
+          }
+        },
+        "metrics": {
+          "title": "Какво измерват?",
+          "description": "Проверете предложенията."
+        },
+        "details": {
+          "title": "Как броят?",
+          "description": "Броячите се изпращат като една сума на ден. Нулирания и рестарти не се броят два пъти.",
+          "data": {
+            "period": "Най-много колко често"
+          },
+          "data_description": {
+            "period": "За стойности, които се менят постоянно, например пулс."
+          }
+        }
+      },
+      "error": {
+        "invalid_name": "Използвайте от 1 до 60 знака, без /.",
+        "name_used": "Вече има източник с това име.",
+        "nothing_chosen": "Изберете поне един сензор.",
+        "metric_twice": "Два сензора имат едно и също значение. Добавете втория под друго име."
+      },
+      "abort": {
+        "nothing_fits": "Тук няма сензор с мерна единица, която vitalsink приема.",
+        "reconfigure_successful": "Запазено."
+      }
+    },
+    "workout": {
+      "entry_type": "Тренировки от уред",
+      "initiate_flow": {
+        "user": "Добавяне на уред за тренировки",
+        "reconfigure": "Промяна"
+      },
+      "step": {
+        "user": {
+          "title": "Кой уред?",
+          "data": {
+            "machine": "Намерени у дома"
+          }
+        },
+        "device": {
+          "title": "Кое устройство?",
+          "description": "Изберете пътеката, велоергометъра или гребния уред. Оставете празно, за да изберете отделни сензори.",
+          "data": {
+            "device": "Устройство"
+          }
+        },
+        "entities": {
+          "title": "Кое какво показва?",
+          "description": "Проверете предложенията. Оставете празно това, което уредът няма.",
+          "data": {
+            "name": "Име във vitalsink",
+            "activity": "Вид тренировка",
+            "state": "Работи или не",
+            "speed": "Скорост",
+            "heart_rate": "Пулс",
+            "duration": "Продължителност",
+            "distance": "Разстояние",
+            "steps": "Крачки",
+            "calories": "Калории"
+          },
+          "data_description": {
+            "name": "vitalsink пази данните под това име. С друго име там става друго устройство.",
+            "state": "Без него решават скоростта или броячите.",
+            "heart_rate": "Може да е и от друго устройство, например колан за пулс."
+          }
+        },
+        "states": {
+          "title": "Кога работи?",
+          "description": "Всичко, което не изберете, означава спрял.",
+          "data": {
+            "active_states": "Работи",
+            "paused_states": "На пауза"
+          },
+          "data_description": {
+            "paused_states": "По желание."
+          }
+        },
+        "people": {
+          "title": "Чии са тренировките?",
+          "data": {
+            "shared": "Ползват ли и други хора този уред?",
+            "send_steps": "Изпращай и крачките"
+          },
+          "data_description": {
+            "shared": "Ако да, всяка тренировка чака, докато кажете, че е ваша.",
+            "send_steps": "vitalsink показва по едно устройство на ден и никога не ги събира с крачките от часовник."
+          },
+          "sections": {
+            "more": {
+              "name": "Още настройки",
+              "data": {
+                "min_minutes": "Пропускай, ако е по-кратка от",
+                "break_minutes": "Почивка, която още е част от тренировката",
+                "expire_hours": "Изтрий без отговор след",
+                "per_workout": "Броячите започват от 0 при всяка тренировка"
+              },
+              "data_description": {
+                "min_minutes": "Срещу случайно пускане.",
+                "break_minutes": "Толкова време след спирането тренировката се изпраща.",
+                "expire_hours": "Само ако и други ползват уреда.",
+                "per_workout": "Изключете, ако уредът показва сумата от покупката насам."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "invalid_name": "Използвайте от 1 до 60 знака, без /.",
+        "name_used": "Вече има източник с това име.",
+        "nothing_tells": "Изберете поне едно от тези: работи или не, скорост, продължителност, разстояние или крачки.",
+        "nothing_chosen": "Изберете поне едно.",
+        "state_twice": "Едно състояние не може да е и двете."
+      },
+      "abort": {
+        "reconfigure_successful": "Запазено."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Изпращане на по-стари данни",
+        "description": "Изпраща това, което Home Assistant още помни, обикновено последните 10 дни. Първо ще видите какво е то. Повторното изпращане не вреди.",
+        "data": {
+          "since": "От",
+          "all_mine": "Всички тренировки в това време са мои",
+          "again": "И вече изпратените тренировки"
+        },
+        "data_description": {
+          "all_mine": "Иначе тренировките от уреди, които ползват и други, се пропускат.",
+          "again": "Нужно е само ако vitalsink ги е загубил."
+        }
+      },
+      "preview": {
+        "title": "Да се изпрати ли?",
+        "description": "**{values}** измервания\n**{days}** дневни суми\n**{workouts}** тренировки\n\n{list}\n\nПропуснати: {already} вече изпратени тренировки, {shared} може да не са ваши."
+      }
+    },
+    "error": {
+      "future": "Изберете ден в миналото.",
+      "too_much": "Това е твърде много наведнъж. Изберете по-късен ден.",
+      "no_recorder": "Записването на историята в Home Assistant е изключено и няма по-стари данни."
+    },
+    "abort": {
+      "not_loaded": "Връзката не работи. Първо вижте грешката ѝ.",
+      "no_sources": "Първо добавете какво да се изпраща.",
+      "nothing_found": "Няма какво да се изпрати. Пропуснати: {already} вече изпратени тренировки, {shared} може да не са ваши.",
+      "history_queued": "Записи на път: {count}."
+    }
+  },
+  "selector": {
+    "metric": {
+      "options": {
+        "weight": "Тегло",
+        "body_fat": "Телесни мазнини",
+        "body_water": "Вода в тялото",
+        "muscle_mass": "Мускулна маса",
+        "lean_mass": "Чиста телесна маса",
+        "bone_mass": "Костна маса",
+        "height": "Ръст",
+        "blood_pressure_systolic": "Кръвно налягане, горна граница",
+        "blood_pressure_diastolic": "Кръвно налягане, долна граница",
+        "heart_rate": "Пулс",
+        "resting_heart_rate": "Пулс в покой",
+        "hrv_rmssd": "Вариабилност на пулса (RMSSD)",
+        "hrv_sdnn": "Вариабилност на пулса (SDNN)",
+        "respiratory_rate": "Дихателна честота",
+        "oxygen_saturation": "Кислород в кръвта",
+        "body_temperature": "Телесна температура",
+        "skin_temperature_change": "Температура на кожата, разлика от обичайната",
+        "blood_glucose": "Кръвна захар",
+        "vo2_max": "VO2 max",
+        "stress": "Стрес",
+        "body_battery": "Body Battery",
+        "sleep_score": "Оценка на съня",
+        "readiness_score": "Оценка на готовността",
+        "steps": "Крачки",
+        "distance": "Разстояние",
+        "floors": "Изкачени етажи",
+        "active_energy": "Енергия от движение",
+        "resting_energy": "Енергия в покой",
+        "total_energy": "Обща енергия",
+        "moderate_activity": "Умерена активност",
+        "vigorous_activity": "Интензивна активност",
+        "hydration": "Изпити течности"
+      }
+    },
+    "activity": {
+      "options": {
+        "walking": "Ходене",
+        "running_treadmill": "Бягане",
+        "biking_stationary": "Колоездене",
+        "rowing_machine": "Гребане",
+        "elliptical": "Кростренажор",
+        "stair_climbing_machine": "Изкачване на стълби",
+        "strength_training": "Силова тренировка"
+      }
+    },
+    "machine": {
+      "options": {
+        "other": "Нещо друго"
+      }
+    },
+    "counter": {
+      "options": {
+        "running": "Брои без спиране или се нулира от време на време",
+        "daily": "Започва от 0 всеки ден"
+      }
+    },
+    "period": {
+      "options": {
+        "1": "При всяка промяна",
+        "60": "Веднъж в минута",
+        "300": "На всеки 5 минути",
+        "900": "На всеки 15 минути",
+        "3600": "Веднъж на час"
+      }
+    },
+    "shared": {
+      "options": {
+        "no": "Не, само аз",
+        "yes": "Да, питай кой е бил"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_sent": {
+        "name": "Последно изпращане"
+      },
+      "waiting": {
+        "name": "Чакащи",
+        "unit_of_measurement": "записа"
+      },
+      "refused": {
+        "name": "Отказани",
+        "unit_of_measurement": "записа"
+      },
+      "problem": {
+        "name": "Последен проблем",
+        "state": {
+          "none": "Няма",
+          "unreachable": "vitalsink не отговаря",
+          "certificate": "Няма доверие на сертификата",
+          "code_needed": "Нужен е нов код",
+          "format_off": "Приемането от скриптове е изключено",
+          "server_error": "vitalsink има проблем"
+        }
+      },
+      "status": {
+        "name": "Тренировка",
+        "state": {
+          "idle": "Няма",
+          "running": "В момента",
+          "break": "Почивка"
+        }
+      },
+      "unanswered": {
+        "name": "Тренировки без отговор",
+        "unit_of_measurement": "тренировки",
+        "state_attributes": {
+          "start": {
+            "name": "Начало"
+          },
+          "minutes": {
+            "name": "Минути"
+          }
+        }
+      }
+    },
+    "button": {
+      "send_now": {
+        "name": "Изпрати сега"
+      },
+      "mine": {
+        "name": "Аз бях"
+      },
+      "not_mine": {
+        "name": "Не бях аз"
+      }
+    },
+    "event": {
+      "workout": {
+        "name": "Тренировка",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "finished": "Завършена",
+              "confirmed": "Моя",
+              "dropped": "Не е моя",
+              "expired": "Без отговор"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "who_title": {
+      "message": "{source}: вие ли бяхте?"
+    },
+    "who_text": {
+      "message": "Тренировка на {time}, {minutes} мин. Изпраща се само ако натиснете **Аз бях** на страницата на устройството {source}."
+    },
+    "future": {
+      "message": "Изберете ден в миналото."
+    },
+    "too_much": {
+      "message": "Това е твърде много наведнъж. Изберете по-късен ден."
+    },
+    "no_recorder": {
+      "message": "Записването на историята в Home Assistant е изключено и няма по-стари данни."
+    },
+    "not_loaded": {
+      "message": "Това не е работеща връзка с vitalsink."
+    },
+    "no_such_workout": {
+      "message": "Няма тренировка с този номер, която чака отговор."
+    }
+  },
+  "issues": {
+    "format_off": {
+      "title": "{name}: приемането от скриптове е изключено",
+      "description": "vitalsink отговаря, но не приема данни от Home Assistant. Който го поддържа, може да го включи с `VITALSINK_ADAPTERS=generic`. Дотогава всичко чака."
+    },
+    "entity_gone": {
+      "title": "{name}: липсва сензор",
+      "description": "Тези вече не съществуват: {entities}. Променете източника в настройките на vitalsink или го изтрийте там."
+    },
+    "refused": {
+      "title": "{name}: vitalsink отказа {count} записа",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Отказани записи",
+            "description": "{count} записа бяха отказани и са запазени. Причина: {reasons}",
+            "menu_options": {
+              "again": "Изпрати ги отново",
+              "discard": "Изтрий ги"
+            }
+          }
+        }
+      }
+    },
+    "dropped": {
+      "title": "{name}: {count} записа са загубени",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Опашката се напълни",
+            "description": "vitalsink липсваше твърде дълго и {count} от най-старите записи отпаднаха. За да ги изпратите отново, отворете настройките на vitalsink тук и изберете по-ранен ден."
+          }
+        }
+      }
+    },
+    "left_out": {
+      "title": "{name}: vitalsink пропусна {count} стойности",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Пропуснати стойности",
+            "description": "vitalsink прие съобщенията, но {count} стойности в тях са невъзможни, например пулс 900. Проверете сензорите. Оригиналите са още във vitalsink."
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "send_history": {
+      "name": "Изпращане на по-стари данни",
+      "description": "Изпраща това, което историята на Home Assistant още пази. Повторното изпращане не вреди.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Връзка",
+          "description": "Връзката с vitalsink."
+        },
+        "since": {
+          "name": "От",
+          "description": "Първи ден."
+        },
+        "preview": {
+          "name": "Само покажи",
+          "description": "Връща какво би се изпратило и не изпраща нищо."
+        },
+        "all_mine": {
+          "name": "Всички тренировки са мои",
+          "description": "Иначе тренировките от уреди, които ползват и други, се пропускат."
+        },
+        "again": {
+          "name": "Изпрати отново",
+          "description": "Изпраща и вече изпратените тренировки."
+        }
+      }
+    },
+    "answer_workout": {
+      "name": "Кажи чия е тренировката",
+      "description": "Изпраща или изтрива тренировка, която чака отговор.",
+      "fields": {
+        "workout": {
+          "name": "Тренировка",
+          "description": "Атрибутът на събитието със същото име."
+        },
+        "mine": {
+          "name": "Моя",
+          "description": "Включено я изпраща, изключено я изтрива."
+        }
+      }
+    }
+  }
+}

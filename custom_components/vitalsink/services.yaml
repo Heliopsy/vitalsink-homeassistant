@@ -1,0 +1,34 @@
+send_history:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: vitalsink
+    since:
+      required: true
+      selector:
+        date:
+    preview:
+      default: true
+      selector:
+        boolean:
+    all_mine:
+      default: false
+      selector:
+        boolean:
+    again:
+      default: false
+      selector:
+        boolean:
+
+answer_workout:
+  fields:
+    workout:
+      required: true
+      selector:
+        text:
+    mine:
+      required: true
+      selector:
+        boolean:

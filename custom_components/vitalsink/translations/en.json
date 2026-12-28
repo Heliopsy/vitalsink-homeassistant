@@ -1,0 +1,485 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect vitalsink",
+        "description": "In vitalsink, open **Devices**, **Connect something**, **Your own script**, and create a code. It works once, for 20 minutes.",
+        "data": {
+          "name": "Name",
+          "url": "Address of vitalsink",
+          "code": "Pairing code"
+        },
+        "data_description": {
+          "name": "For example the person whose data this is.",
+          "url": "As in your browser, for example https://vitalsink.example",
+          "code": "For example ABCDE-FGHJK-LMNPQ"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pair again",
+        "description": "vitalsink no longer accepts {name}. Create a new code there, **for the same person**, under **Devices**, **Connect something**, **Your own script**. What is waiting is sent afterwards.",
+        "data": {
+          "code": "Pairing code"
+        },
+        "data_description": {
+          "code": "For example ABCDE-FGHJK-LMNPQ"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address",
+        "description": "A new address needs a new code, for the same person.",
+        "data": {
+          "url": "Address of vitalsink",
+          "code": "Pairing code"
+        },
+        "data_description": {
+          "url": "As in your browser, for example https://vitalsink.example",
+          "code": "For example ABCDE-FGHJK-LMNPQ"
+        }
+      }
+    },
+    "error": {
+      "not_encrypted": "This address is not encrypted. Use one that starts with https://.",
+      "invalid_address": "This is not an address.",
+      "wrong_code": "The code is wrong, was already used or is too old. Create a new one.",
+      "certificate": "Home Assistant does not trust the certificate of this address.",
+      "unreachable": "No answer from this address. Is vitalsink running, and can Home Assistant reach it?",
+      "format_off": "The way for scripts is turned off there, or this is not vitalsink. The person who runs vitalsink can turn it on with VITALSINK_ADAPTERS=generic.",
+      "unexpected_answer": "vitalsink has a problem right now. Try again later."
+    },
+    "abort": {
+      "reauth_successful": "Connected again.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "config_subentries": {
+    "values": {
+      "entry_type": "Values",
+      "initiate_flow": {
+        "user": "Add values",
+        "reconfigure": "Change"
+      },
+      "step": {
+        "user": {
+          "title": "What do you want to send?",
+          "description": "The list shows what looks like health data. Put things that belong to one device together.",
+          "data": {
+            "name": "Name in vitalsink",
+            "entities": "Sensors",
+            "show_all": "Mine is missing, show more"
+          },
+          "data_description": {
+            "name": "vitalsink keeps data under this name. With another name it becomes another device there.",
+            "show_all": "Then the list has everything with a fitting unit."
+          }
+        },
+        "metrics": {
+          "title": "What do they measure?",
+          "description": "Check the suggestions."
+        },
+        "details": {
+          "title": "How do they count?",
+          "description": "Counters are sent as one total per day. Resets and restarts are not counted twice.",
+          "data": {
+            "period": "How often at most"
+          },
+          "data_description": {
+            "period": "For values that change all the time, such as a pulse."
+          }
+        }
+      },
+      "error": {
+        "invalid_name": "Use 1 to 60 characters, without /.",
+        "name_used": "Another source has this name.",
+        "nothing_chosen": "Choose at least one sensor.",
+        "metric_twice": "Two sensors have the same meaning. Add the second one under another name."
+      },
+      "abort": {
+        "nothing_fits": "No sensor here has a unit that vitalsink accepts.",
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "workout": {
+      "entry_type": "Workouts from a machine",
+      "initiate_flow": {
+        "user": "Add a machine for workouts",
+        "reconfigure": "Change"
+      },
+      "step": {
+        "user": {
+          "title": "Which machine?",
+          "data": {
+            "machine": "Found in your home"
+          }
+        },
+        "device": {
+          "title": "Which device?",
+          "description": "Choose the walking pad, treadmill, bike or rower. Leave it empty to pick single sensors.",
+          "data": {
+            "device": "Device"
+          }
+        },
+        "entities": {
+          "title": "What tells what?",
+          "description": "Check the suggestions. Leave empty what the machine does not have.",
+          "data": {
+            "name": "Name in vitalsink",
+            "activity": "Kind of workout",
+            "state": "Running or not",
+            "speed": "Speed",
+            "heart_rate": "Heart rate",
+            "duration": "Duration",
+            "distance": "Distance",
+            "steps": "Steps",
+            "calories": "Calories"
+          },
+          "data_description": {
+            "name": "vitalsink keeps data under this name. With another name it becomes another device there.",
+            "state": "Without it, the speed or the counters decide.",
+            "heart_rate": "May also come from another device, such as a chest strap."
+          }
+        },
+        "states": {
+          "title": "When is it running?",
+          "description": "Everything that you choose nowhere means stopped.",
+          "data": {
+            "active_states": "Running",
+            "paused_states": "Paused"
+          },
+          "data_description": {
+            "paused_states": "Optional."
+          }
+        },
+        "people": {
+          "title": "Whose workouts are they?",
+          "data": {
+            "shared": "Do other people use this machine too?",
+            "send_steps": "Also send the steps"
+          },
+          "data_description": {
+            "shared": "If yes, each workout waits until you say that it was yours.",
+            "send_steps": "vitalsink shows one device per day and never adds them to the steps of a watch."
+          },
+          "sections": {
+            "more": {
+              "name": "More settings",
+              "data": {
+                "min_minutes": "Ignore if shorter than",
+                "break_minutes": "Break that still belongs to the workout",
+                "expire_hours": "Drop without an answer after",
+                "per_workout": "Counters start at 0 for each workout"
+              },
+              "data_description": {
+                "min_minutes": "Against accidental starts.",
+                "break_minutes": "The workout is sent this long after the machine stopped.",
+                "expire_hours": "Only if other people use it too.",
+                "per_workout": "Turn this off if the machine shows its total since it was bought."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "invalid_name": "Use 1 to 60 characters, without /.",
+        "name_used": "Another source has this name.",
+        "nothing_tells": "Choose at least one of these: running or not, speed, duration, distance or steps.",
+        "nothing_chosen": "Choose at least one.",
+        "state_twice": "The same state cannot be both."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Send older data",
+        "description": "Sends what Home Assistant still remembers, usually the last 10 days. First you see what it would be. Doing it twice does no harm.",
+        "data": {
+          "since": "Since",
+          "all_mine": "All workouts in this time were mine",
+          "again": "Also workouts that were already sent"
+        },
+        "data_description": {
+          "all_mine": "Otherwise workouts of machines that others use too are left out.",
+          "again": "Only needed if vitalsink lost them."
+        }
+      },
+      "preview": {
+        "title": "Send this?",
+        "description": "**{values}** measurements\n**{days}** daily totals\n**{workouts}** workouts\n\n{list}\n\nLeft out: {already} workouts already sent, {shared} that may not be yours."
+      }
+    },
+    "error": {
+      "future": "Choose a day in the past.",
+      "too_much": "This is too much at once. Choose a later day.",
+      "no_recorder": "The recorder of Home Assistant is off, so there is no older data."
+    },
+    "abort": {
+      "not_loaded": "The connection is not running. Look at its error first.",
+      "no_sources": "First add what you want to send.",
+      "nothing_found": "There is nothing to send. Left out: {already} workouts already sent, {shared} that may not be yours.",
+      "history_queued": "{count} records are on their way."
+    }
+  },
+  "selector": {
+    "metric": {
+      "options": {
+        "weight": "Weight",
+        "body_fat": "Body fat",
+        "body_water": "Body water",
+        "muscle_mass": "Muscle mass",
+        "lean_mass": "Lean mass",
+        "bone_mass": "Bone mass",
+        "height": "Height",
+        "blood_pressure_systolic": "Blood pressure, upper value",
+        "blood_pressure_diastolic": "Blood pressure, lower value",
+        "heart_rate": "Heart rate",
+        "resting_heart_rate": "Resting heart rate",
+        "hrv_rmssd": "Heart rate variability (RMSSD)",
+        "hrv_sdnn": "Heart rate variability (SDNN)",
+        "respiratory_rate": "Breathing rate",
+        "oxygen_saturation": "Blood oxygen",
+        "body_temperature": "Body temperature",
+        "skin_temperature_change": "Skin temperature, change from usual",
+        "blood_glucose": "Blood sugar",
+        "vo2_max": "VO2 max",
+        "stress": "Stress",
+        "body_battery": "Body battery",
+        "sleep_score": "Sleep score",
+        "readiness_score": "Readiness score",
+        "steps": "Steps",
+        "distance": "Distance",
+        "floors": "Floors climbed",
+        "active_energy": "Energy burned by moving",
+        "resting_energy": "Energy burned at rest",
+        "total_energy": "Energy burned in total",
+        "moderate_activity": "Moderate activity",
+        "vigorous_activity": "Vigorous activity",
+        "hydration": "Drinks"
+      }
+    },
+    "activity": {
+      "options": {
+        "walking": "Walking",
+        "running_treadmill": "Running",
+        "biking_stationary": "Cycling",
+        "rowing_machine": "Rowing",
+        "elliptical": "Cross trainer",
+        "stair_climbing_machine": "Stair climbing",
+        "strength_training": "Strength training"
+      }
+    },
+    "machine": {
+      "options": {
+        "other": "Something else"
+      }
+    },
+    "counter": {
+      "options": {
+        "running": "Keeps counting, or starts again now and then",
+        "daily": "Starts at 0 every day"
+      }
+    },
+    "period": {
+      "options": {
+        "1": "Every change",
+        "60": "Once a minute",
+        "300": "Every 5 minutes",
+        "900": "Every 15 minutes",
+        "3600": "Once an hour"
+      }
+    },
+    "shared": {
+      "options": {
+        "no": "No, only me",
+        "yes": "Yes, ask who it was"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_sent": {
+        "name": "Last sent"
+      },
+      "waiting": {
+        "name": "Waiting",
+        "unit_of_measurement": "records"
+      },
+      "refused": {
+        "name": "Refused",
+        "unit_of_measurement": "records"
+      },
+      "problem": {
+        "name": "Last problem",
+        "state": {
+          "none": "None",
+          "unreachable": "vitalsink does not answer",
+          "certificate": "Certificate not trusted",
+          "code_needed": "New code needed",
+          "format_off": "Way for scripts is off",
+          "server_error": "vitalsink has a problem"
+        }
+      },
+      "status": {
+        "name": "Workout",
+        "state": {
+          "idle": "None",
+          "running": "Running",
+          "break": "Break"
+        }
+      },
+      "unanswered": {
+        "name": "Workouts without an answer",
+        "unit_of_measurement": "workouts",
+        "state_attributes": {
+          "start": {
+            "name": "Start"
+          },
+          "minutes": {
+            "name": "Minutes"
+          }
+        }
+      }
+    },
+    "button": {
+      "send_now": {
+        "name": "Send now"
+      },
+      "mine": {
+        "name": "This was me"
+      },
+      "not_mine": {
+        "name": "Not me"
+      }
+    },
+    "event": {
+      "workout": {
+        "name": "Workout",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "finished": "Finished",
+              "confirmed": "Mine",
+              "dropped": "Not mine",
+              "expired": "No answer"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "who_title": {
+      "message": "{source}: was this you?"
+    },
+    "who_text": {
+      "message": "Workout on {time}, {minutes} min. It is sent only if you press **This was me** on the device page of {source}."
+    },
+    "future": {
+      "message": "Choose a day in the past."
+    },
+    "too_much": {
+      "message": "This is too much at once. Choose a later day."
+    },
+    "no_recorder": {
+      "message": "The recorder of Home Assistant is off, so there is no older data."
+    },
+    "not_loaded": {
+      "message": "This is not a running vitalsink connection."
+    },
+    "no_such_workout": {
+      "message": "No workout with this id waits for an answer."
+    }
+  },
+  "issues": {
+    "format_off": {
+      "title": "{name}: the way for scripts is off",
+      "description": "vitalsink answers, but does not take data from Home Assistant. The person who runs it can turn it on with `VITALSINK_ADAPTERS=generic`. Everything waits until then."
+    },
+    "entity_gone": {
+      "title": "{name}: a sensor is gone",
+      "description": "These no longer exist: {entities}. Change the source in the settings of vitalsink, or delete it there."
+    },
+    "refused": {
+      "title": "{name}: vitalsink refused {count} records",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Refused records",
+            "description": "{count} records were refused and kept. Reason: {reasons}",
+            "menu_options": {
+              "again": "Send them again",
+              "discard": "Delete them"
+            }
+          }
+        }
+      }
+    },
+    "dropped": {
+      "title": "{name}: {count} records are lost",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "The queue was full",
+            "description": "vitalsink was away for too long, and {count} of the oldest records had to go. To send them again, open the settings of vitalsink here and choose an earlier day."
+          }
+        }
+      }
+    },
+    "left_out": {
+      "title": "{name}: vitalsink left out {count} values",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Values left out",
+            "description": "vitalsink took the messages, but {count} values in them were impossible, for example a pulse of 900. Look at the sensors. The originals are still in vitalsink."
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "send_history": {
+      "name": "Send older data",
+      "description": "Sends what the recorder still holds. Doing it twice does no harm.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Connection",
+          "description": "The vitalsink connection."
+        },
+        "since": {
+          "name": "Since",
+          "description": "First day."
+        },
+        "preview": {
+          "name": "Only show",
+          "description": "Returns what would be sent and sends nothing."
+        },
+        "all_mine": {
+          "name": "All workouts were mine",
+          "description": "Otherwise workouts of machines that others use too are left out."
+        },
+        "again": {
+          "name": "Send again",
+          "description": "Also sends workouts that were already sent."
+        }
+      }
+    },
+    "answer_workout": {
+      "name": "Say whose workout it was",
+      "description": "Sends or drops a workout that waits for an answer.",
+      "fields": {
+        "workout": {
+          "name": "Workout",
+          "description": "The attribute with this name of the event."
+        },
+        "mine": {
+          "name": "Mine",
+          "description": "On to send it, off to drop it."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "button": {
+      "mine": { "default": "mdi:account-check" },
+      "not_mine": { "default": "mdi:account-remove" },
+      "send_now": { "default": "mdi:send" }
+    },
+    "event": { "workout": { "default": "mdi:flag-checkered" } },
+    "sensor": {
+      "last_sent": { "default": "mdi:cloud-check" },
+      "problem": { "default": "mdi:alert-circle-outline" },
+      "refused": { "default": "mdi:cancel" },
+      "status": { "default": "mdi:walk" },
+      "unanswered": { "default": "mdi:account-question" },
+      "waiting": { "default": "mdi:tray-full" }
+    }
+  },
+  "services": {
+    "answer_workout": { "service": "mdi:account-check" },
+    "send_history": { "service": "mdi:history" }
+  }
+}
