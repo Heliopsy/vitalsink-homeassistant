@@ -13,6 +13,10 @@ The form SHALL offer only entities whose unit fits a metric, suggest the metric,
 - **WHEN** a person asks for everything with a fitting unit
 - **THEN** all entities with an accepted unit are offered
 
+#### Scenario: Sensors of a machine
+- **WHEN** a sensor belongs to a known machine or to a workout source
+- **THEN** it is not offered as a single value, unless a person asks for everything
+
 ### Requirement: Single measurements
 Each new measurement SHALL be sent once with the time it changed.
 

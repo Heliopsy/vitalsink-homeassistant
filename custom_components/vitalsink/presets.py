@@ -64,10 +64,12 @@ def metric_hint(presets: Iterable[Preset], entity: er.RegistryEntry) -> tuple[bo
     for preset in presets:
         if preset.integration != entity.platform:
             continue
+        # What a machine counts belongs to its workouts, not to single values.
+        metrics = {**dict.fromkeys(preset.roles.values()), **preset.metrics}
         # The longest name first, because "weight" also ends "real_time_weight".
-        for key in sorted(preset.metrics, key=len, reverse=True):
+        for key in sorted(metrics, key=len, reverse=True):
             if matches(entity, key):
-                return True, preset.metrics[key]
+                return True, metrics[key]
     return False, None
 
 

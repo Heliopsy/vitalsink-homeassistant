@@ -318,6 +318,10 @@ class ValuesFlow(_SourceFlow):
                 errors[CONF_ENTITIES] = "nothing_chosen"
 
         offered = entities_for_values(self.hass, presets, everything=self._all)
+        if not self._all:
+            for subentry in self._get_entry().subentries.values():
+                for entity in subentry.data.get(CONF_ROLES, {}).values():
+                    offered.pop(entity, None)
         if not offered and not self._all:
             self._all = True
             offered = entities_for_values(self.hass, presets, everything=True)

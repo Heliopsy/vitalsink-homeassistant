@@ -242,6 +242,21 @@ async def test_same_metric_twice(hass, make_entry, home):
     assert result["errors"] == {"base": "metric_twice"}
 
 
+# spec: values/Suggest what fits: Sensors of a machine
+@pytest.mark.parametrize("known", [True, False])
+async def test_machine_is_no_single_value(hass, make_entry, home, request, known):
+    if known:
+        request.getfixturevalue("pad_device")
+        entry = await make_entry()
+    else:
+        show_pad(hass, "stopped", 0)
+        entry = await make_entry(workout())
+    result = await add(hass, entry, "values")
+    assert not [entity for entity in offered(result) if "pad" in entity]
+    result = await go(hass, result, {"name": "Things", "show_all": True})
+    assert PAD["steps"] in offered(result)
+
+
 async def test_nothing_fits(hass, make_entry):
     entry = await make_entry()
     result = await add(hass, entry, "values")
