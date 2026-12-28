@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 HA=${HA_IMAGE:-ghcr.io/home-assistant/home-assistant:2026.12.4}
-VITALSINK=${VITALSINK_IMAGE:-ghcr.io/heliopsy/vitalsink:0.2.1}
+VITALSINK=${VITALSINK_IMAGE:-ghcr.io/heliopsy/vitalsink:0.6.0}
 POSTGRES=docker.io/library/postgres:19.0
 POD=vitalsink-ha-e2e
 work=${E2E_DIR:-$HOME/.cache/$POD}
