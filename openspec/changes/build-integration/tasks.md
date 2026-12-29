@@ -16,10 +16,10 @@
 - [x] 2.7 English and Bulgarian
 
 ## 3. Proof
-- [ ] 3.1 Tests for every scenario
+- [x] 3.1 Tests for every scenario
 - [x] 3.2 End to end against real containers
-- [ ] 3.3 Look at the forms in a browser
-- [ ] 3.4 README with pictures, CI
+- [x] 3.3 Look at the forms in a browser
+- [x] 3.4 README with pictures, CI
 
 ## 4. Later, by the owner
 - [ ] 4.1 Public repository, description, topics, release

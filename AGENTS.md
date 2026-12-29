@@ -5,6 +5,7 @@ Home Assistant integration that sends chosen data to a vitalsink server. **Early
 ## Read when relevant
 
 - `openspec/changes/`: what to build, and why it is so
+- `docs/`: what people read. Keep it true, and say what was not tried
 - [Generic format](https://github.com/Heliopsy/vitalsink/blob/main/docs/generic-format.md) of vitalsink
 
 ## Rules
