@@ -1,0 +1,43 @@
+name: My machine is not recognised
+description: A walking pad, treadmill, scale or other device that should be known, or a known one that works or does not
+labels: [device]
+body:
+  - type: markdown
+    attributes:
+      value: "**Issues are public.** Leave out measured values, and Bluetooth addresses in names of sensors."
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      placeholder: Maker and model
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: Its integration in Home Assistant
+      description: Link and version
+    validations:
+      required: true
+  - type: textarea
+    id: entities
+    attributes:
+      label: Its sensors
+      description: Name and unit of each sensor, from the device page. For a state, also the words that it shows while running, paused and stopped.
+      placeholder: |
+        Current speed, km/h
+        State: active, paused, stopped
+    validations:
+      required: true
+  - type: dropdown
+    id: counters
+    attributes:
+      label: Do its counters start at 0 for each workout?
+      options: ["Yes", "No", "I do not know", "It has none"]
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happens now?
+      description: Not in the list, wrong sensors, or does it work?

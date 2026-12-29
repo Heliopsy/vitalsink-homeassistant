@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/Heliopsy/vitalsink-homeassistant/security/advisories/new
+    about: Report it privately, not as an issue.
+  - name: Problem with the vitalsink server
+    url: https://github.com/Heliopsy/vitalsink/issues
+    about: The server has its own repository.
