@@ -22,7 +22,7 @@ Your walking pad, scale and other sensors in Home Assistant, next to your watch 
 |---|---|
 | <img src="docs/images/people.webp" width="400" alt="Form: Do other people use this machine too? No, only me, or: Yes, ask who it was"> | <img src="docs/images/preview.webp" width="400" alt="Preview: 4 measurements and 4 workouts of a walking pad, with day, time and minutes"> |
 
-> **Early.** One person has paired a real KingSmith WalkingPad and seen the preview of its older walks. Everything else was tested with invented data, against Home Assistant 2026.12 and vitalsink 0.6.0.
+> **Early.** One person has paired a real KingSmith WalkingPad, and its older walks arrived in vitalsink. Everything else was tested with invented data, against Home Assistant 2026.12 and vitalsink 0.6.0.
 
 ## Install
 

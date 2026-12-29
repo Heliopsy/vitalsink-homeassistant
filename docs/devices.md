@@ -6,7 +6,7 @@ A device must already be in Home Assistant, through its own integration. The dev
 
 | Device | Integration | Read from version | Tried with a real one |
 |---|---|---|---|
-| KingSmith WalkingPad | [hass-walkingpad](https://github.com/mcdax/hass-walkingpad) | 1.2.4 | Pairing and the preview of older walks, by one person |
+| KingSmith WalkingPad | [hass-walkingpad](https://github.com/mcdax/hass-walkingpad) | 1.2.4 | Pairing and sending older walks, by one person |
 | Treadmills, bikes and rowers with FTMS | [hassio-ftms](https://github.com/dudanov/hassio-ftms) | 0.24.6 | No |
 
 ## Values
