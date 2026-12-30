@@ -1,8 +1,34 @@
 # vitalsink for Home Assistant
 
-[![CI](https://github.com/Heliopsy/vitalsink-homeassistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Heliopsy/vitalsink-homeassistant/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Home Assistant 2026.10 or newer](https://img.shields.io/badge/Home%20Assistant-2026.10%2B-18bcf2)](#install)
+<table>
+  <tr>
+    <th>CI</th>
+    <th>Release</th>
+    <th>Security</th>
+    <th>Community</th>
+  </tr>
+  <tr>
+    <td>
+      <a href="https://github.com/Heliopsy/vitalsink-homeassistant/actions/workflows/ci.yml"><img src="https://github.com/Heliopsy/vitalsink-homeassistant/actions/workflows/ci.yml/badge.svg" alt="CI"></a><br>
+      <a href="https://github.com/Heliopsy/vitalsink-homeassistant/actions/workflows/codeql.yml"><img src="https://github.com/Heliopsy/vitalsink-homeassistant/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+    </td>
+    <td>
+      <a href="https://github.com/Heliopsy/vitalsink-homeassistant/releases/latest"><img src="https://img.shields.io/github/v/release/Heliopsy/vitalsink-homeassistant" alt="Latest release"></a><br>
+      <a href="#install"><img src="https://img.shields.io/badge/Home%20Assistant-2026.10%2B-18bcf2" alt="Home Assistant 2026.10 or newer"></a><br>
+      <a href="#install"><img src="https://img.shields.io/badge/HACS-custom-41bdf5" alt="HACS: custom repository"></a>
+    </td>
+    <td>
+      <a href="https://scorecard.dev/viewer/?uri=github.com/Heliopsy/vitalsink-homeassistant"><img src="https://api.scorecard.dev/projects/github.com/Heliopsy/vitalsink-homeassistant/badge" alt="OpenSSF Scorecard"></a><br>
+      <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-blue" alt="Security policy"></a><br>
+      <a href="docs/privacy.md"><img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="No telemetry"></a>
+    </td>
+    <td>
+      <a href="CONTRIBUTORS.md"><img src="https://img.shields.io/github/contributors/Heliopsy/vitalsink-homeassistant" alt="Contributors"></a><br>
+      <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/pull%20requests-welcome-brightgreen" alt="Pull requests welcome"></a><br>
+      <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+    </td>
+  </tr>
+</table>
 
 Your walking pad, scale and other sensors in Home Assistant, next to your watch in [vitalsink](https://github.com/Heliopsy/vitalsink), the health data server that you run yourself.
 
@@ -71,6 +97,11 @@ Look at the device page of vitalsink in Home Assistant, and under **Settings > R
 | [Troubleshooting](docs/troubleshooting.md) | Messages and what to do |
 | [Add a device](docs/presets.md) | One small file, no code |
 | [Contributing](CONTRIBUTING.md) | Checks and tests |
+| [Contributors](CONTRIBUTORS.md) | Who helped, and how to get on the list |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | How we treat each other |
+| [Changelog](CHANGELOG.md) | What each version changed |
+| [Roadmap](ROADMAP.md) | What may come next |
+| [Security](SECURITY.md) | Report a problem in private |
 
 ## License
 
