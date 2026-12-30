@@ -8,7 +8,7 @@ license = "MIT"
 [dependency-groups]
 dev = [
   # The version that Home Assistant pins. The test package forgets it.
-  "habluetooth==7.1.2",
+  "habluetooth==10.0.1",
   "jsonschema==4.26.0",
   "mypy==2.5.0",
   "pytest-homeassistant-custom-component==0.13.375",
