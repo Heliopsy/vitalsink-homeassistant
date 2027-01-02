@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Home Assistant integration that sends chosen data to a vitalsink server. **Early.** Never describe planned behaviour as working.
+Home Assistant integration that sends chosen data to a vitalsink server. One walking pad is tested for real, the rest with invented data. Never describe planned behaviour as working.
 
 ## Read when relevant
 
